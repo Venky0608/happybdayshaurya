@@ -1,0 +1,1167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Happy Birthday, Son of Zeus</title>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+:root{--ink:#0a0d12;--slate:#141a22;--steel:#4f6f8c;--bronze:#9c7a38;--parch:#d9ceb6}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--ink);color:var(--parch);font-family:'EB Garamond',serif;font-size:1.2rem;overflow-x:hidden}
+h1,h2,h3,.cz,.line,.demi,.btn,.plaque,.stat b,.book,.title{font-weight:400!important}h1,h2,h3,.cz{font-family:Marcellus,serif}
+#rain{position:fixed;inset:0;z-index:1;pointer-events:none}
+#lit{position:fixed;inset:0;z-index:60;background:#c8d6e6;opacity:0;pointer-events:none}
+#lit.go{animation:lit .9s ease-out}
+@keyframes lit{0%{opacity:0}6%{opacity:.35}12%{opacity:.05}20%{opacity:.5}100%{opacity:0}}
+.scene{display:none;min-height:100vh;position:relative;z-index:2}
+.scene.on{display:block;animation:fadein 1s ease both}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+#doors{position:fixed;inset:0;z-index:70;pointer-events:none;display:flex;perspective:1600px;overflow:hidden}
+#doors div{width:50%;height:100%;position:relative;background:linear-gradient(90deg,#000a 0,transparent 10%,transparent 90%,#000a 100%),repeating-linear-gradient(90deg,#2a1d13 0 47px,#120c07 47px 50px);transition:transform 1s cubic-bezier(.65,0,.25,1);box-shadow:inset 0 0 90px #000}
+#doors div:before,#doors div:after{content:"";position:absolute;left:0;right:0;height:26px;background:linear-gradient(#202328,#0b0c0e);box-shadow:0 14px 16px #0009}
+#doors div:before{top:20%}#doors div:after{bottom:20%}
+#doors i{position:absolute;top:50%;width:54px;height:54px;margin-top:-27px;border:6px solid #6a6f76;border-radius:50%;box-shadow:0 6px 8px #000a,inset 0 0 6px #000}
+#doors .l i{right:24px}#doors .r i{left:24px}
+#doors .l{transform-origin:left center;transform:rotateY(-100deg);border-right:5px solid #0a0705}
+#doors .r{transform-origin:right center;transform:rotateY(100deg);border-left:5px solid #0a0705}
+#doors.shut .l,#doors.shut .r{transform:none}
+#doors.shut{pointer-events:all}
+#doors.thud{animation:thud .4s}
+@keyframes thud{0%,100%{transform:none}20%{transform:translate(-7px,4px)}40%{transform:translate(6px,-3px)}60%{transform:translate(-3px,2px)}}
+#intro{display:none;align-items:center;justify-content:center;text-align:center;padding:2rem;background:radial-gradient(ellipse at 50% 0,#222c3a,#0a0d12 70%)}
+#intro.on{display:flex}
+#stage{min-height:16rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;transition:opacity .6s}
+#stage.out{opacity:0}
+#stage>*{animation:rise 1.1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(40px) scale(.94);filter:blur(10px)}to{opacity:1;transform:none;filter:none}}
+.line{font-family:Marcellus,serif;font-size:clamp(1.6rem,5vw,3.4rem);font-weight:700;letter-spacing:.06em}
+.num{display:inline-block;height:1.15em;overflow:hidden;vertical-align:bottom;color:var(--bronze);font-size:1.5em}
+.num b{display:block;height:1.15em;line-height:1.15em}.num.r b{animation:roll 1.2s .9s cubic-bezier(.6,0,.2,1) forwards}
+@keyframes roll{to{transform:translateY(-100%)}}
+.demi{font-family:Marcellus,serif;font-weight:900;font-size:clamp(2.6rem,10vw,6.5rem);color:var(--bronze);animation:track 2.4s ease-out both}
+@keyframes track{from{letter-spacing:.9em;opacity:0}to{letter-spacing:.14em;opacity:1}}
+.draw path{stroke-dasharray:400;stroke-dashoffset:400;animation:dash 1.4s .2s ease forwards}
+@keyframes dash{to{stroke-dashoffset:0}}
+.btn{font-family:Marcellus,serif;font-weight:700;letter-spacing:.2em;padding:1rem 2.4rem;border:2px solid var(--bronze);color:var(--parch);background:#1b1610;border-radius:2px;cursor:pointer;transition:all .35s;position:relative;overflow:hidden}
+.btn:hover{background:var(--bronze);color:#120d06;letter-spacing:.28em;transform:translateY(-3px);box-shadow:0 12px 24px #0009}
+.btn:after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,#fff3 50%,transparent 70%);transform:translateX(-120%);animation:sheen 3.5s infinite}
+@keyframes sheen{to{transform:translateX(120%)}}
+#camp{background:linear-gradient(#060a10,#101823 60%,#0a100d)}
+.cabin{background:none;border:0;cursor:pointer;color:inherit;opacity:0;animation:up 1s forwards;transition:transform .5s}
+.cabin:nth-child(1){animation-delay:.2s}.cabin:nth-child(2){animation-delay:.5s}
+@keyframes up{from{opacity:0;transform:translateY(80px) rotate(2deg)}to{opacity:1;transform:none}}
+.cabin:hover{transform:translateY(-10px)}
+.cabin svg{overflow:visible;filter:drop-shadow(0 24px 18px #000d)}
+.cabin .door{transform-box:fill-box;transform-origin:left;transition:transform 1s cubic-bezier(.4,0,.2,1)}
+.cabin:hover .door{transform:scaleX(.18)}
+.cabin .win{transition:opacity .8s;opacity:.5}.cabin:hover .win{opacity:1}
+.cabin .lant{animation:flick 4s infinite}
+@keyframes flick{0%,100%{opacity:.9}45%{opacity:.7}50%{opacity:1}}
+.smoke{animation:smoke 6s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes smoke{from{transform:translateY(0) scale(.6);opacity:.35}to{transform:translateY(-70px) translateX(18px) scale(2.4);opacity:0}}
+.mist{animation:mistd 14s ease-in-out infinite alternate}@keyframes mistd{to{transform:translateX(24px)}}
+.plaque{font-family:Marcellus,serif;background:linear-gradient(#1d1610,#120d09);border:1px solid #6b5527;padding:.55rem 1.3rem;font-size:.95rem;letter-spacing:.18em;display:inline-block;box-shadow:0 8px 14px #000b;color:#cdbf9e;text-align:center}
+.plaque small{display:block;font-size:.62rem;letter-spacing:.3em;color:#9c7a38;margin-bottom:2px}
+.back{position:fixed;top:14px;left:14px;z-index:50;font-size:.8rem;padding:.55rem 1rem}
+.title{font-weight:900;font-size:clamp(1.8rem,5vw,3.4rem);letter-spacing:.1em}
+.rv{opacity:0;transform:translateY(30px);transition:all .9s cubic-bezier(.2,.8,.2,1)}
+.on .rv{opacity:1;transform:none}
+.sheet{background:linear-gradient(160deg,#1b222c,#12171e);border:1px solid #2d3948;border-radius:4px;box-shadow:0 20px 40px #000a}
+.stat{display:flex;justify-content:space-between;padding:.55rem 0;border-bottom:1px dashed #33414f}
+.stat b{font-family:Marcellus,serif;color:var(--bronze);font-size:1.15rem}
+.meter{height:10px;background:#0b0e12;border-radius:2px;overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--steel),var(--bronze));transition:width 2s .5s cubic-bezier(.2,.8,.2,1)}
+.yr{display:flex;align-items:flex-end;gap:.6rem;height:90px}
+.yr span{flex:1;background:var(--steel);height:0;transition:height 1.4s .8s cubic-bezier(.2,1.2,.4,1);position:relative;border-radius:2px 2px 0 0}
+.yr span em{position:absolute;bottom:-1.3rem;left:0;right:0;text-align:center;font-size:.75rem;font-style:normal;color:#7d8a98}
+#archives{background:radial-gradient(ellipse at 50% 0,#3a2c1b,#120d08 75%)}
+.shelf-block{position:relative;padding:0 1rem;margin-top:2.8rem}
+.shelf-title{font-family:Marcellus,serif;letter-spacing:.3em;font-size:.72rem;color:var(--bronze);text-align:center}
+.shelf-info{font-family:'IM Fell English',serif;font-style:italic;text-align:center;color:#a8977a;font-size:.82rem;margin-top:.3rem}
+.shelf-legend{display:flex;gap:1.3rem;justify-content:center;flex-wrap:wrap;margin-top:.8rem;font-size:.68rem;letter-spacing:.06em;color:#8a98a8}
+.shelf-legend span{display:inline-flex;align-items:center;gap:.38rem}
+.shelf-legend i{width:10px;height:10px;border-radius:2px;display:inline-block;box-shadow:inset 0 0 0 1px #0007}
+.shelfboard{height:18px;background:linear-gradient(#5a4128,#2e2013);box-shadow:0 14px 18px #000b,inset 0 2px 0 #7a5a38}
+.books{display:flex;align-items:flex-end;justify-content:center;gap:3px;flex-wrap:nowrap;overflow-x:auto;padding:1.5rem .5rem 0;scrollbar-width:none}
+.books::-webkit-scrollbar{display:none}
+.book{flex:0 0 auto;width:42px;border:0;cursor:pointer;color:#e7d9a8;font-family:Marcellus,serif;font-size:.68rem;letter-spacing:.06em;writing-mode:vertical-rl;padding:.85rem 0;border-radius:3px 3px 0 0;position:relative;opacity:0;transform:translateY(120px) rotate(8deg);animation:slot .9s cubic-bezier(.2,1.1,.3,1) forwards;animation-delay:calc(var(--i)*.05s + .4s);transition:margin .3s,transform .35s,filter .3s;box-shadow:inset 3px 0 5px #fff2,inset -4px 0 6px #0008;border-top:6px double #c9a85b;border-bottom:6px double #c9a85b}
+@keyframes slot{to{opacity:1;transform:none}}
+.book:hover,.book.sel{transform:translateY(-22px) rotate(-3deg)!important;filter:brightness(1.35);margin:0 8px}
+.dust{position:absolute;width:3px;height:3px;border-radius:50%;background:#e8d9aa;opacity:.4;animation:float 9s linear infinite}
+@keyframes float{from{transform:translateY(0)}to{transform:translateY(-70vh) translateX(40px)}}
+#info{min-height:5.5rem;border:1px solid var(--bronze);background:#1b1409;max-width:36rem;margin:2.5rem auto 0;padding:1rem 1.4rem;text-align:center}
+
+/* campfire ambience: twinkling stars + rising embers (CSS only) */
+#campfire:before,#campfire:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1}
+#campfire:before{background-image:radial-gradient(1.4px 1.4px at 12% 14%,#fffc 50%,#0000 55%),radial-gradient(1px 1px at 31% 8%,#fff9 50%,#0000 55%),radial-gradient(1.3px 1.3px at 47% 19%,#fffc 50%,#0000 55%),radial-gradient(1px 1px at 63% 7%,#fff9 50%,#0000 55%),radial-gradient(1.5px 1.5px at 78% 16%,#fffd 50%,#0000 55%),radial-gradient(1px 1px at 91% 10%,#fff9 50%,#0000 55%),radial-gradient(1px 1px at 22% 30%,#fff8 50%,#0000 55%),radial-gradient(1.2px 1.2px at 86% 33%,#fffb 50%,#0000 55%);-webkit-mask-image:linear-gradient(#000,#0000 55%);mask-image:linear-gradient(#000,#0000 55%);animation:cfstar 5s ease-in-out infinite alternate}
+@keyframes cfstar{from{opacity:.3}to{opacity:1}}
+#campfire:after{background-image:radial-gradient(2px 2px at 20% 90%,#ffb347 50%,#0000 58%),radial-gradient(1.5px 1.5px at 55% 70%,#ff8a2a 50%,#0000 58%),radial-gradient(2px 2px at 80% 95%,#ffc56b 50%,#0000 58%),radial-gradient(1.5px 1.5px at 38% 40%,#ff9b3a 50%,#0000 58%);background-size:340px 520px,260px 420px,420px 600px,300px 480px;-webkit-mask-image:linear-gradient(to top,#000,#0000 85%);mask-image:linear-gradient(to top,#000,#0000 85%);opacity:.85;animation:cfember 11s linear infinite}
+@keyframes cfember{to{background-position:0 -520px,0 -420px,0 -600px,0 -480px}}
+
+/* ============ CAMPFIRE / QUEST STAGE ============ */
+#campfire,#quest{background:radial-gradient(ellipse at 50% 65%,#1a1208,#05070a 72%)}
+.cf-wrap,.q-wrap{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;padding:1.1rem;position:relative;z-index:2}
+.cf-head{text-align:center;transition:opacity .5s}
+#campfire.phase-chiron .cf-head{display:none}
+.stage-wrap{display:flex;justify-content:center;width:100%}
+.fire-stage{position:relative;width:min(88vw,520px,52svh);aspect-ratio:1/1;user-select:none;-webkit-tap-highlight-color:transparent}
+.fire-stage:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 50%,transparent 55%,#05070a66 100%)}
+.glow-floor{position:absolute;inset:0;z-index:0;pointer-events:none;background:
+  radial-gradient(ellipse 58% 26% at 50% 82%,#ff7a1e40,transparent 70%),
+  radial-gradient(ellipse 90% 55% at 50% 96%,#0b1826,transparent 72%)}
+.fig{position:absolute;transform:translate(-50%,-100%);transition:opacity 1.1s ease,transform 1.5s cubic-bezier(.2,.8,.2,1)}
+.friend{filter:drop-shadow(0 8px 10px #000a)}
+.friend svg{width:100%;display:block;animation:idle 5s ease-in-out infinite}
+.friend:nth-child(odd) svg{animation-delay:-2.4s}
+@keyframes idle{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.6%)}}
+.friend.clickable{cursor:pointer}
+.friend.clickable:hover{filter:drop-shadow(0 0 14px #ffb347aa)}
+.friend.clickable:active{transform:translate(-50%,-100%) scale(.97)}
+.bolt-badge{position:absolute;left:50%;top:0;width:36%;transform:translate(-50%,-108%) scale(0);opacity:0;transition:all .55s cubic-bezier(.2,1.6,.4,1)}
+.friend.got .bolt-badge{opacity:1;transform:translate(-50%,-108%) scale(1)}
+.fire{position:absolute;left:50%;top:80%;width:24%;transform:translate(-50%,-100%);pointer-events:none}
+.fire svg{width:100%;display:block;overflow:visible}
+.flames{transform-box:fill-box;transform-origin:50% 100%;animation:flicker 1.7s ease-in-out infinite}
+@keyframes flicker{0%,100%{transform:scale(1,1)}28%{transform:scale(.95,1.1)}55%{transform:scale(1.06,.94)}78%{transform:scale(.98,1.04)}}
+.delphi,.chiron{opacity:0;pointer-events:none}
+.delphi{transform:translate(-50%,-100%) translateY(30px)}
+.delphi.in{opacity:1;transform:translate(-50%,-100%)}
+.chiron{transform:translate(-50%,-100%) translateX(80px)}
+.chiron.in{opacity:1;transform:translate(-50%,-100%)}
+.whisper-layer{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:6}
+.whisper{position:absolute;font-family:'IM Fell English',serif;font-style:italic;color:#9fb0c0;opacity:0;animation:whisperFloat 3.6s ease-out forwards;font-size:.85rem;white-space:nowrap;text-shadow:0 0 12px #000}
+@keyframes whisperFloat{0%{opacity:0;transform:translateY(0) scale(.9)}18%{opacity:.65;transform:translateY(-10px) scale(1)}100%{opacity:0;transform:translateY(-90px) scale(1.06)}}
+.hush{position:absolute;font-family:Marcellus,serif;letter-spacing:.32em;color:#c9a85b;opacity:0;animation:hushFloat 2.9s ease-out forwards;font-size:.72rem}
+@keyframes hushFloat{0%{opacity:0;transform:translateY(0)}25%{opacity:.75}100%{opacity:0;transform:translateY(-70px)}}
+
+/* panels */
+.cf-panel{max-width:34rem;width:100%;display:none;text-align:center;background:linear-gradient(165deg,#1a1409,#0d0a06);border:1px solid #c9a85b;padding:1.5rem 1.6rem;box-shadow:0 0 0 1px #0008,0 24px 50px #000c}
+.cf-panel.on{display:block;animation:fadein .9s ease both}
+.cf-panel .speech{font-family:'IM Fell English',serif;font-style:italic;color:#e8d9aa;font-size:1.08rem;line-height:1.85;margin:.7rem 0 1.1rem;opacity:0;transform:translateY(8px);transition:all 1.1s ease}
+.cf-panel .speech.show{opacity:1;transform:none}
+
+/* prophecy overlay */
+.overlay{position:fixed;inset:0;z-index:80;display:none;align-items:center;justify-content:center;padding:1rem;overflow-y:auto;background:radial-gradient(ellipse at 50% 45%,#000b,#000e)}
+.overlay.on{display:flex}
+.blue-scroll{max-width:34rem;width:100%;margin:auto;padding:2.3rem 1.9rem 2rem;position:relative;color:#cfe0f2;
+  background:radial-gradient(120% 80% at 50% 0%,#23436b55,transparent 60%),linear-gradient(165deg,#0d1c30 0%,#16304e 45%,#0a1626 100%);
+  border:1px solid #c9a85b;box-shadow:0 0 0 1px #0009,0 0 100px #2c5a9155,0 40px 80px #000d,inset 0 0 70px #071120}
+.blue-scroll:before,.blue-scroll:after{content:"";position:absolute;left:0;right:0;height:5px;background:linear-gradient(90deg,#6b5527,#f0d68a,#8f6d2c,#f0d68a,#6b5527)}
+.blue-scroll:before{top:0}.blue-scroll:after{bottom:0}
+.corner{position:absolute;width:15px;height:15px;border-color:#c9a85b;border-style:solid;border-width:0}
+.corner.tl{top:9px;left:9px;border-top-width:1.5px;border-left-width:1.5px}
+.corner.tr{top:9px;right:9px;border-top-width:1.5px;border-right-width:1.5px}
+.corner.bl{bottom:9px;left:9px;border-bottom-width:1.5px;border-left-width:1.5px}
+.corner.br{bottom:9px;right:9px;border-bottom-width:1.5px;border-right-width:1.5px}
+.oracle-title{font-family:Marcellus,serif;letter-spacing:.42em;font-size:.68rem;color:#c9a85b;text-align:center}
+.rule{height:1px;margin:.9rem auto 1.3rem;width:70%;background:linear-gradient(90deg,transparent,#c9a85b88,transparent)}
+.prophecy-line{font-family:'IM Fell English',serif;font-style:italic;font-size:1.16rem;line-height:1.95;color:#dbe9f8;text-align:center;opacity:0;transform:translateY(8px);transition:opacity .9s ease,transform .9s ease;margin:0 0 .35rem}
+.prophecy-line.show{opacity:1;transform:none}
+.scroll-cta{opacity:0;transition:opacity .9s;text-align:center;margin-top:1.5rem;pointer-events:none}
+.scroll-cta.show{opacity:1;pointer-events:auto}
+.scroll-cta .btn{font-size:.78rem;padding:.85rem 1.8rem}
+
+/* quest */
+.q-head{text-align:center}
+.q-hint{font-family:'IM Fell English',serif;font-style:italic;color:#a8977a;font-size:.92rem;margin-top:.35rem}
+#boltCounter{display:flex;gap:5px;justify-content:center;align-items:center}
+.cnt{opacity:.16;transition:opacity .5s,filter .5s}
+.cnt.lit{opacity:1;filter:drop-shadow(0 0 6px #ffb347)}
+.chiron-toast{display:none;position:absolute;bottom:1.1rem;left:50%;transform:translateX(-50%);max-width:32rem;width:calc(100% - 2rem);text-align:center;background:linear-gradient(165deg,#1a1409,#0d0a06);border:1px solid #c9a85b;padding:1rem 1.3rem;box-shadow:0 20px 40px #000c;z-index:10}
+.chiron-toast.on{display:block;animation:fadein .8s ease both}
+
+/* final emerald */
+#finalOverlay{position:fixed;inset:0;z-index:95;display:none;align-items:center;justify-content:center;padding:1rem;overflow-y:auto;background:radial-gradient(ellipse at 50% 45%,#000b,#000e)}
+#finalOverlay.on{display:flex;animation:fadein .9s ease both}
+.emerald-scroll{max-width:42rem;width:100%;margin:auto;padding:2.4rem 1.8rem;text-align:center;position:relative;
+  background:linear-gradient(145deg,#0b3325,#1f6b4a 45%,#0b3325);border:2px solid #c9a85b;
+  box-shadow:0 0 120px #1f6b4a77,inset 0 0 90px #000a,0 30px 60px #000c;overflow:hidden}
+.emerald-scroll:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 0,#c9a85b44,transparent 62%);pointer-events:none}
+.emerald-scroll:after{content:"";position:absolute;inset:11px;border:1px solid #c9a85b44;pointer-events:none}
+.glow-text{position:relative;z-index:2;animation:glowPulse 3.4s ease-in-out infinite}
+@keyframes glowPulse{0%,100%{text-shadow:0 0 16px #c9a85b55}50%{text-shadow:0 0 42px #c9a85bcc,0 0 90px #1f6b4a}}
+
+/* modal */
+#modal{position:fixed;inset:0;z-index:90;display:none;align-items:center;justify-content:center;background:#000b;padding:1rem;perspective:1200px;overflow-y:auto}
+#modal.open{display:flex}
+.paper{background:#e4d8b8 repeating-linear-gradient(transparent 0 33px,#a89a7a55 33px 34px);color:#2a1d10;max-width:26rem;width:100%;margin:auto;padding:2.4rem 1.8rem 2rem;font-family:'IM Fell English',serif;font-style:italic;font-size:1.2rem;line-height:34px;box-shadow:0 30px 60px #000;transform-origin:50% 0;animation:unfold .8s cubic-bezier(.2,1,.3,1);position:relative;max-height:88vh;overflow:auto}
+@keyframes unfold{from{transform:rotateX(-85deg) scale(.7);opacity:0}to{transform:none;opacity:1}}
+.tape{position:absolute;top:-10px;left:50%;width:90px;height:26px;margin-left:-45px;background:#d8cf9a99;transform:rotate(-3deg)}
+@keyframes pulseGold{0%,100%{box-shadow:0 0 0 0 #c9a85b88}50%{box-shadow:0 0 0 20px #c9a85b00}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important;transition-duration:.01s!important}}
+
+/* ===== NBA 2K style scouting cards (arena cabin only) ===== */
+.k2{margin-top:1.75rem;border:1px solid #2d3948;background:linear-gradient(160deg,#0d1118,#161c26);position:relative;overflow:hidden;clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,0 100%)}
+.k2:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(#c084fc,#7c3aed)}
+.k2 *{box-sizing:border-box}
+.k2-top{display:flex;align-items:center;gap:1rem;padding:1rem 1rem 1rem 1.4rem;background:linear-gradient(100deg,#2a1450 0,#141a22 70%);border-bottom:1px solid #2d3948}
+.k2-id{flex:1;min-width:0}
+.k2-ovr{flex:none;margin-left:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:64px;padding:.4rem .6rem;border:2px solid #c084fc;border-radius:4px;background:#12091f;box-shadow:0 0 18px #a855f766}
+.k2-ovrn{font:600 2rem/1 "Bahnschrift SemiCondensed","Bahnschrift","Arial Narrow",sans-serif;color:#fff}
+.k2-ovrl{font:500 .55rem/1 "Bahnschrift SemiCondensed","Bahnschrift","Arial Narrow",sans-serif;letter-spacing:.25em;color:#d8b4fe;margin-top:3px}
+.k2-top svg{flex:none;filter:drop-shadow(0 6px 10px #000a)}
+.k2-tag{font:500 .62rem/1 "Bahnschrift SemiCondensed","Bahnschrift","Arial Narrow",sans-serif;letter-spacing:.3em;color:#c084fc}
+.k2-arch{font:600 1.35rem/1.15 "Bahnschrift SemiCondensed","Bahnschrift","Arial Narrow",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#f5f3ff;margin-top:.35rem}
+.k2-list{padding:.6rem 1rem .4rem 1.4rem}
+.k2-row{display:grid;grid-template-columns:46px 1fr;gap:.2rem .8rem;align-items:center;padding:.65rem 0;border-bottom:1px solid #ffffff10}
+.k2-row:last-child{border-bottom:0}
+.k2-val{grid-row:span 2;height:44px;display:flex;align-items:center;justify-content:center;font:600 1.5rem/1 "Bahnschrift SemiCondensed","Bahnschrift","Arial Narrow",sans-serif;color:#fff;border-radius:3px;background:linear-gradient(160deg,var(--c1),var(--c2));box-shadow:0 0 12px var(--c2)}
+.k2-name{font:500 .8rem/1.2 "Bahnschrift SemiCondensed","Bahnschrift","Arial Narrow",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#e7e1f5}
+.k2-bar{height:7px;background:#05070a;border-radius:2px;overflow:hidden;box-shadow:inset 0 0 0 1px #ffffff14}
+.k2-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--c2),var(--c1));transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.k2-desc{grid-column:1/-1;font-size:.78rem;line-height:1.45;color:#8a98a8;margin-top:.15rem}
+.k2-row .k2-desc{grid-column:2}
+.k2-badges{padding:.9rem 1rem 1.1rem 1.4rem;border-top:1px solid #2d3948;background:#0a0d12aa}
+.k2-badges h4{font:500 .62rem/1 "Bahnschrift SemiCondensed","Bahnschrift","Arial Narrow",sans-serif;letter-spacing:.3em;color:#c084fc;margin-bottom:.7rem}
+.k2-bl{display:flex;flex-wrap:wrap;gap:.6rem}
+.k2-b{display:flex;align-items:center;gap:.5rem;padding:.35rem .7rem .35rem .4rem;border:1px solid #7c3aed88;background:linear-gradient(100deg,#3b0f7a66,#12091f);border-radius:999px;font:500 .72rem/1 "Bahnschrift SemiCondensed","Bahnschrift","Arial Narrow",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#f5f3ff;box-shadow:0 0 12px #a855f733;transition:transform .25s,box-shadow .25s}
+.k2-b:hover{transform:translateY(-2px) scale(1.04);box-shadow:0 0 18px #c084fcaa}
+.k2-b em{font-style:normal;width:22px;height:22px;display:flex;align-items:center;justify-content:center;font-size:.7rem;background:linear-gradient(160deg,#e9d5ff,#9333ea);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);color:#2e1065}
+
+/* ================= ENDING SCENES v2 (campfire · oracle · message scrolls · finale) ================= */
+#campfire,#quest{overflow:hidden}
+.cf-wrap,.q-wrap{padding-top:4.4rem}
+.sky{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.moon{position:absolute;top:8%;right:9%;width:clamp(54px,8vw,92px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 36% 34%,#f4f1e4,#c9cfd6 55%,#8d99a6);box-shadow:0 0 40px 10px #9fb4c933,0 0 120px 40px #6f8aa622;opacity:.85}
+.treeline{position:absolute;left:0;right:0;bottom:0;height:clamp(110px,24vh,230px);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='200' viewBox='0 0 300 200'%3E%3Cg fill='%2305090c'%3E%3Cpolygon points='40,60 14,120 28,120 8,160 30,160 2,200 78,200 50,160 72,160 52,120 66,120'/%3E%3Cpolygon points='130,10 98,90 114,90 88,140 108,140 76,200 184,200 152,140 172,140 146,90 162,90'/%3E%3Cpolygon points='235,80 214,130 226,130 208,170 224,170 200,200 270,200 246,170 262,170 244,130 256,130'/%3E%3Crect y='192' width='300' height='8'/%3E%3C/g%3E%3C/svg%3E") repeat-x left bottom/auto 100%;opacity:.95}
+.fire-stage{width:min(94vw,640px,60svh)}
+.fire-stage:after{display:none}
+.glow-floor{inset:-35%;background:radial-gradient(ellipse 34% 20% at 50% 80%,#ff7a1e55,transparent 72%),radial-gradient(ellipse 60% 34% at 50% 82%,#ff4d0022,transparent 75%);animation:firelight 2.4s ease-in-out infinite alternate}
+@keyframes firelight{from{opacity:.7}to{opacity:1}}
+.ground{position:absolute;left:3%;right:3%;top:28%;bottom:4%;border-radius:50%;background:radial-gradient(ellipse at 50% 58%,#3b2a1a 0,#241811 28%,#0f0b0866 48%,transparent 64%);pointer-events:none;z-index:0}
+.ring{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.fire{width:30%}
+.ff{position:absolute;width:3px;height:3px;border-radius:50%;background:#ffe9a0;box-shadow:0 0 8px 2px #ffd36a99;opacity:0;pointer-events:none;z-index:150;animation:ffly var(--d) ease-in-out infinite}
+@keyframes ffly{0%{opacity:0;transform:translate(0,0)}25%{opacity:.95}50%{transform:translate(var(--x),var(--y))}75%{opacity:.9}100%{opacity:0;transform:translate(calc(var(--x)*2),calc(var(--y)*1.4))}}
+.friend{filter:drop-shadow(0 8px 10px #000a) drop-shadow(0 0 12px #ff7a1e22)}
+.friend .hint{position:absolute;left:50%;top:-4%;width:22%;transform:translate(-50%,-100%);pointer-events:none;filter:drop-shadow(0 0 6px #ffb347);animation:hintb 1.8s ease-in-out infinite}
+@keyframes hintb{0%,100%{transform:translate(-50%,-100%);opacity:.5}50%{transform:translate(-50%,-128%);opacity:1}}
+.friend.got .hint{display:none}
+.friend.clickable:hover{z-index:400!important}
+.friend.clickable:hover:after{content:attr(data-name);position:absolute;left:50%;bottom:-2%;transform:translate(-50%,100%);white-space:nowrap;font-family:Marcellus,serif;font-size:.62rem;letter-spacing:.16em;color:#e8d9aa;background:#120d06ee;border:1px solid #c9a85b;padding:.22rem .55rem;pointer-events:none}
+#campfire.phase-chiron .fire-stage{width:min(80vw,400px,38svh)}
+.cf-panel{padding:1.2rem 1.4rem}
+.cf-panel .speech{font-size:1rem;line-height:1.7;margin:.6rem 0 1rem}
+.whisper-layer{z-index:1}
+.cf-head .title{text-shadow:0 0 18px #ff7a1e55}
+#boltNum{font-family:Marcellus,serif;letter-spacing:.35em;font-size:.72rem;color:#c9a85b;margin-top:.5rem}
+
+/* oracle scroll */
+.overlay{background:radial-gradient(ellipse at 50% 40%,#0b1a2eaa,#000e 70%)}
+.blue-scroll{isolation:isolate}
+.blue-scroll:before,.blue-scroll:after{left:-14px;right:-14px;height:16px;border-radius:8px;z-index:3;box-shadow:0 6px 10px #000a;background:radial-gradient(circle at 9px 50%,#f5e0a3 0 7px,#8f6d2c 8px,transparent 9px),radial-gradient(circle at calc(100% - 9px) 50%,#f5e0a3 0 7px,#8f6d2c 8px,transparent 9px),linear-gradient(#f0d68a,#8f6d2c 55%,#4a3512)}
+.blue-scroll:before{top:-8px}.blue-scroll:after{bottom:-8px}
+.mist-a{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:-1}
+.mist-a:before{content:"";position:absolute;inset:-20%;background:radial-gradient(ellipse 40% 30% at 30% 70%,#5aa0d444,transparent 70%),radial-gradient(ellipse 35% 28% at 75% 30%,#7fc4ff2e,transparent 70%);animation:mistdrift 12s ease-in-out infinite alternate}
+@keyframes mistdrift{to{transform:translate(6%,-5%) scale(1.1)}}
+.oracle-eye{display:block;width:62px;margin:0 auto .7rem;filter:drop-shadow(0 0 8px #7fc4ff88)}
+.prophecy-line{filter:blur(8px);transition:opacity .9s ease,transform .9s ease,filter .9s ease}
+.prophecy-line.show{filter:none;animation:pglow 2.2s ease-out both}
+@keyframes pglow{0%{text-shadow:0 0 22px #9fd0ff}100%{text-shadow:0 0 0 #0000}}
+.prophecy-line:last-child{color:#f0d68a}
+
+/* message scroll (modal) */
+#modal{background:radial-gradient(ellipse at 50% 45%,#000a,#000e)}
+.msg-scroll{width:100%;max-width:27rem;margin:auto;display:flex;flex-direction:column;position:relative;animation:msgin .5s ease both}
+@keyframes msgin{from{opacity:0;transform:translateY(16px)}}
+.rod{position:relative;display:block;flex:none;height:20px;border-radius:10px;z-index:3;background:linear-gradient(#a06a3a,#5a3418 50%,#2a160a);box-shadow:0 6px 10px #000a,inset 0 1px 0 #d9a36c55}
+.rod i{position:absolute;top:-4px;width:16px;height:28px;border-radius:7px;background:linear-gradient(90deg,#2a160a,#c9a85b 45%,#6b5020);box-shadow:0 2px 6px #000a}
+.rod i:first-child{left:-8px}.rod i:last-child{right:-8px}
+.paper{margin:0 1rem;max-width:none;width:auto;padding:1.8rem 1.8rem 1.8rem;font-size:1.18rem;line-height:1.75;text-align:center;color:#3b2a14;background:radial-gradient(ellipse at 50% 50%,#0000 55%,#8a5a2a44 100%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .22 0 0 0 0 .08 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"),linear-gradient(180deg,#f3e5ab,#e6d59c);box-shadow:inset 0 0 40px #8a5a2a55;max-height:min(58vh,470px);overflow:auto;transform-origin:50% 0;animation:unroll .75s cubic-bezier(.2,.9,.3,1) both}
+@keyframes unroll{from{max-height:0;padding-top:0;padding-bottom:0;opacity:.3}}
+.paper .tape{display:none}
+.msg-bolt{display:block;width:32px;height:54px;margin:0 auto .4rem;filter:drop-shadow(0 0 8px #ffb34788)}
+#mh{font-family:Marcellus,serif;font-style:normal;font-size:.78rem;letter-spacing:.42em;color:#7a2e12;text-transform:uppercase}
+.msg-rule{height:1px;width:60%;margin:.8rem auto 1rem;background:linear-gradient(90deg,transparent,#8a5a2a99,transparent)}
+#mt{font-size:1.2rem;line-height:1.7}
+#mf{margin-top:1.1rem;font-family:Marcellus,serif;font-style:normal;letter-spacing:.18em;color:#5a2a12;font-size:.88rem}
+
+/* finale */
+#finalOverlay{background:radial-gradient(ellipse at 50% 45%,#06231acc,#000e 72%)}
+.emerald-wrap{max-width:42rem;width:100%;margin:auto}
+.emerald-scroll{max-width:none;width:auto;margin:0 .9rem;border-left:2px solid #c9a85b;border-right:2px solid #c9a85b;border-top:0;border-bottom:0;padding:2.4rem 1.8rem 2.2rem}
+.final-bolt{display:block;width:46px;margin:0 auto 1rem;position:relative;z-index:2;filter:drop-shadow(0 0 14px #f5e0a3);animation:boltpulse 2.6s ease-in-out infinite}
+@keyframes boltpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.1);filter:drop-shadow(0 0 26px #f5e0a3)}}
+.sp{position:absolute;bottom:-6px;left:var(--l);width:4px;height:4px;border-radius:50%;background:#f5e0a3;box-shadow:0 0 10px #f5e0a3;opacity:0;pointer-events:none;animation:spup var(--t) linear infinite var(--d)}
+@keyframes spup{0%{opacity:0;transform:translateY(0)}15%{opacity:.9}100%{opacity:0;transform:translateY(-520px)}}
+@media(max-width:600px){#campfire.phase-chiron .fire-stage{width:min(72vw,30svh)}.moon{top:5%;right:5%}}
+#returnCamp{margin-top:1.8rem;position:relative;z-index:3;font-size:.78rem;padding:.85rem 1.8rem}
+
+/* ===== fixes: centred fire, no overlap with text ===== */
+.fire{top:58%}
+.glow-floor{background:radial-gradient(ellipse 34% 20% at 50% 58%,#ff7a1e55,transparent 72%),radial-gradient(ellipse 60% 34% at 50% 60%,#ff4d0022,transparent 75%)}
+.ground{top:20%;bottom:8%}
+.fire-stage{isolation:isolate;outline:0;border:0;background:none}
+.fire-stage *,.fig{outline:0}
+.chiron-toast{position:relative;bottom:auto;left:auto;transform:none;width:100%;max-width:32rem;margin:0 auto;z-index:5}
+#quest.phase-win .q-hint{display:none}
+#quest.phase-win .fire-stage{width:min(80vw,380px,34svh)}
+@media(max-width:600px){#quest.phase-win .fire-stage{width:min(72vw,28svh)}}
+</style>
+</head>
+<body>
+<canvas id="rain"></canvas><div id="lit"></div>
+<div id="doors"><div class="l"><i></i></div><div class="r"><i></i></div></div>
+<button class="btn back" id="back" style="display:none">← BACK TO CAMP</button>
+<button id="mute" title="Toggle sound" style="position:fixed;bottom:14px;right:14px;z-index:96;background:#1b1610;border:1px solid #6b5527;color:#c9a85b;width:40px;height:40px;border-radius:50%;cursor:pointer;font-size:1rem">♪</button>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+ <linearGradient id="br" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c9a85b"/><stop offset=".5" stop-color="#8f6d2c"/><stop offset="1" stop-color="#5e4519"/></linearGradient>
+ <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f5e0a3"/><stop offset=".5" stop-color="#c9a85b"/><stop offset="1" stop-color="#8f6d2c"/></linearGradient>
+ <radialGradient id="goldGlow"><stop offset="0" stop-color="#f5e0a3" stop-opacity=".6"/><stop offset="1" stop-color="#c9a85b" stop-opacity="0"/></radialGradient>
+ <radialGradient id="fireGlow"><stop offset="0" stop-color="#ff9d2e" stop-opacity=".55"/><stop offset=".45" stop-color="#ff4d00" stop-opacity=".18"/><stop offset="1" stop-color="#ff4d00" stop-opacity="0"/></radialGradient>
+ <linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6e5238"/><stop offset=".45" stop-color="#4c3827"/><stop offset="1" stop-color="#2b1e14"/></linearGradient>
+ <pattern id="logs" width="64" height="22" patternUnits="userSpaceOnUse"><rect width="64" height="22" fill="url(#lg)"/><rect y="20" width="64" height="2" fill="#150e08"/><path d="M4 8H26M30 12H58M12 15H40" stroke="#241911" stroke-width=".8" opacity=".6"/><ellipse cx="46" cy="9" rx="4" ry="2" fill="#2a1d13" opacity=".7"/></pattern>
+ <pattern id="ends" width="16" height="22" patternUnits="userSpaceOnUse"><rect width="16" height="22" fill="#1b130c"/><ellipse cx="8" cy="11" rx="7.5" ry="10" fill="#6a4e35" stroke="#241911"/><ellipse cx="8" cy="11" rx="4.5" ry="6.5" fill="none" stroke="#3e2c1e" stroke-width=".8"/><circle cx="8" cy="11" r="1.4" fill="#2a1d13"/></pattern>
+ <pattern id="shg" width="24" height="20" patternUnits="userSpaceOnUse"><rect width="24" height="20" fill="#2b313a"/><path d="M0 9H24M0 19H24M8 0V9M20 0V9M2 9V19M14 9V19" stroke="#0f1216" stroke-width="1.6"/></pattern>
+ <pattern id="stone" width="32" height="20" patternUnits="userSpaceOnUse"><rect width="32" height="20" fill="#4a4f57"/><path d="M0 10H32M12 0V10M26 10V20M6 10V20" stroke="#1d2024" stroke-width="2"/><rect x="14" y="2" width="8" height="4" fill="#5b6068" opacity=".6"/></pattern>
+ <linearGradient id="shd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".75"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient>
+ <linearGradient id="wg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d8a244"/><stop offset="1" stop-color="#6e4519"/></linearGradient>
+ <radialGradient id="glow"><stop offset="0" stop-color="#e0a840" stop-opacity=".4"/><stop offset="1" stop-color="#e0a840" stop-opacity="0"/></radialGradient>
+ <radialGradient id="moon"><stop offset="0" stop-color="#cdd6de" stop-opacity=".3"/><stop offset="1" stop-color="#cdd6de" stop-opacity="0"/></radialGradient>
+ <filter id="blur"><feGaussianBlur stdDeviation="7"/></filter>
+ <symbol id="bolt" viewBox="0 0 60 100"><path class="f" d="M38 2 L8 56 H27 L17 98 L53 38 H33 Z" fill="url(#br)" stroke="#2f2210" stroke-width="2" stroke-linejoin="round"/></symbol>
+</defs></svg>
+
+<!-- INTRO -->
+<section id="intro" class="scene on">
+ <div><div id="stage"></div><div id="go" style="opacity:0;transition:opacity 1.2s;margin-top:2.5rem"><button class="btn" id="hb">HAPPY BIRTHDAY SHAURYA!</button></div></div>
+</section>
+
+<!-- CAMP -->
+<section id="camp" class="scene overflow-hidden">
+ <svg id="sky" class="absolute inset-0 w-full h-full" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+ <div class="max-w-5xl mx-auto px-4 pt-20 pb-6 text-center relative">
+  <h2 class="title rv">Camp Half-Blood</h2>
+  <p class="rv mt-2 text-lg" style="color:#8a98a8;transition-delay:.3s">Two cabins stand apart. Choose your path.</p>
+  <div id="cabins" class="grid sm:grid-cols-2 gap-12 mt-12 items-end max-w-3xl mx-auto"></div>
+  <div class="mt-14 pb-16">
+   <p id="campHint" class="cz text-xs tracking-[.35em]" style="color:#5f6d7c;transition:opacity .8s">VISIT BOTH CABINS TO CONTINUE</p>
+   <div id="gatherWrap" style="opacity:0;pointer-events:none;transition:opacity 1.1s;margin-top:1.4rem">
+    <button class="btn" id="gatherBtn" style="animation:pulseGold 2.6s infinite">TIME TO GATHER AT THE CAMPFIRE</button>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- ARENAS -->
+<section id="arenas" class="scene" style="background:radial-gradient(ellipse at 50% 0,#202b38,#0a0d12 70%)">
+ <div class="max-w-6xl mx-auto px-4 pt-24 pb-16">
+  <p class="cz text-center text-sm tracking-[.3em]" style="color:var(--bronze)">CABIN I · THE ARENA</p>
+  <h2 class="title text-center rv">The Twin Arenas</h2>
+  <p class="text-center mt-2" style="color:#8a98a8">Where demigods sharpen their blades and their bodies.</p>
+  <div class="grid lg:grid-cols-2 gap-8 mt-12" id="arenaGrid"></div>
+ </div>
+</section>
+
+<!-- ARCHIVES · ANCIENT ORACLE SCROLL VAULT (pure HTML + Tailwind, no JavaScript) -->
+<section id="archives" class="scene">
+ <style>
+  .v-frame{background:linear-gradient(135deg,#f5d77a,#8a6a1f 28%,#f5d77a 50%,#6b5020 72%,#f5d77a);box-shadow:0 0 70px #10b9812e,0 34px 80px #000d}
+  .v-inner{background:radial-gradient(ellipse at 50% 0,#14271f 0,#0b1317 42%,#05070a 100%)}
+  .v-key{height:14px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='14' viewBox='0 0 28 14'%3E%3Cpath d='M0 13V1H13V10H5V5H9' fill='none' stroke='%23c9a85b' stroke-width='1.6'/%3E%3Cpath d='M14 13V1H27V10H19V5H23' fill='none' stroke='%23c9a85b' stroke-width='1.6'/%3E%3C/svg%3E") repeat-x center;opacity:.7}
+  .v-title{color:#d1fae5;text-shadow:0 0 6px #6ee7b7,0 0 16px #34d399,0 0 36px #10b981,0 0 70px #047857;animation:v-neon 4.5s ease-in-out infinite}
+  @keyframes v-neon{0%,100%{text-shadow:0 0 6px #6ee7b7,0 0 16px #34d399,0 0 36px #10b981,0 0 70px #047857}50%{text-shadow:0 0 4px #6ee7b7,0 0 12px #34d399,0 0 26px #10b981,0 0 48px #047857}}
+  .v-rune{opacity:.22;filter:drop-shadow(0 0 7px #10b981);animation:v-rune 7s ease-in-out infinite}
+  @keyframes v-rune{0%,100%{opacity:.12;transform:translateY(0)}50%{opacity:.38;transform:translateY(-8px)}}
+  .v-ember{position:absolute;bottom:-10px;width:3px;height:3px;border-radius:50%;background:#ffb347;box-shadow:0 0 8px #ff8a2a;opacity:0;pointer-events:none;animation:v-ember 10s linear infinite}
+  @keyframes v-ember{0%{transform:translate(0,0);opacity:0}12%{opacity:.8}100%{transform:translate(30px,-620px);opacity:0}}
+  .v-leather{background:repeating-linear-gradient(90deg,#0000 0 3px,#0000001a 3px 4px),radial-gradient(ellipse at 50% 0,#6b3f22 0,#3d2112 55%,#1f1008 100%);box-shadow:inset 0 3px 0 #a0683a66,inset 0 -8px 14px #000a,0 14px 26px #000c;border:1px solid #1a0d06}
+  .v-leather:before,.v-leather:after{content:"";position:absolute;left:44px;right:44px;height:0;border-top:2px dashed #c9a85b55;pointer-events:none}
+  .v-leather:before{top:7px}.v-leather:after{bottom:7px}
+  .v-strap{background:linear-gradient(90deg,#6b5020,#f5d77a 30%,#fff3b8 50%,#c9a24a 72%,#6b5020);box-shadow:0 0 0 1px #00000088,3px 0 8px #0008}
+  .v-strap:after{content:"";position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-4px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff7cf,#9c7a38);box-shadow:0 0 0 1px #0009}
+  .v-shine{background:linear-gradient(100deg,#0000 30%,#ffffff22 50%,#0000 70%);transform:translateX(-120%);transition:transform .9s}
+  .v-leather:hover .v-shine{transform:translateX(120%)}
+  .v-leather:hover{box-shadow:inset 0 3px 0 #a0683a66,inset 0 -8px 14px #000a,0 14px 26px #000c,0 0 34px #10b98155}
+  .v-seal{background:radial-gradient(circle at 35% 30%,#fff3b8,#c9a24a 55%,#6b5020);color:#2a1a08;box-shadow:0 0 0 2px #1a0d06,0 0 0 4px #c9a24a,0 4px 10px #000a}
+  .v-case>input:checked~label .v-chev{transform:rotate(180deg)}
+  .v-case>input:checked~label{box-shadow:inset 0 3px 0 #a0683a66,inset 0 -8px 14px #000a,0 14px 26px #000c,0 0 40px #10b98166}
+  .v-case>input:checked~label .v-seal{box-shadow:0 0 0 2px #1a0d06,0 0 0 4px #c9a24a,0 0 22px #34d399}
+  .v-wood{background:linear-gradient(#8a5a33,#4a2a14 55%,#2a160a);box-shadow:0 5px 8px #0009,inset 0 1px 0 #c58a5555}
+  .v-knob{background:linear-gradient(90deg,#2a160a,#8a5a33 45%,#2a160a);box-shadow:0 2px 5px #000a}
+  .v-parch{color:#3b2a14;font-family:'EB Garamond','IM Fell English',serif;background:radial-gradient(ellipse at 50% 50%,#0000 55%,#8a5a2a40 100%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .22 0 0 0 0 .08 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"),linear-gradient(180deg,#f3e5ab,#e6d59c);box-shadow:inset 0 0 40px #8a5a2a55,inset 0 0 0 1px #8a5a2a33}
+  .v-h{font-family:Marcellus,serif;font-size:1.02rem;letter-spacing:.08em;color:#5a2a12;border-bottom:1px solid #8a5a2a55;padding-bottom:.25rem;margin-bottom:.45rem}
+  .v-p{font-size:1.05rem;line-height:1.7}
+  .v-drop:first-letter{font-family:Marcellus,serif;float:left;font-size:3.1rem;line-height:.9;padding:.2rem .45rem 0 0;color:#7a2e12}
+  .v-chip{font-family:Marcellus,serif;font-size:.68rem;letter-spacing:.04em;color:#f3e5ab;background:linear-gradient(#5a3a1f,#3a2210);padding:.2rem .6rem;border-radius:999px;box-shadow:0 1px 2px #0006}
+  .v-scrollbar{scrollbar-width:thin;scrollbar-color:#8a5a2a #0000}
+  .v-scrollbar::-webkit-scrollbar{width:6px}.v-scrollbar::-webkit-scrollbar-thumb{background:#8a5a2a;border-radius:3px}
+ </style>
+ <div class="max-w-5xl mx-auto px-3 sm:px-6 pt-24 pb-20 relative">
+  <p class="cz text-center text-sm tracking-[.3em]" style="color:var(--bronze)">CABIN II · THE LIBRARY</p>
+
+  <div class="v-frame rv relative mt-5 rounded-md p-[3px]">
+   <div class="v-inner relative overflow-hidden rounded-[4px] px-4 pb-14 pt-14 sm:px-12">
+
+    <!-- ornate border -->
+    <div class="pointer-events-none absolute inset-2.5 border border-amber-500/30"></div>
+    <div class="pointer-events-none absolute inset-4 border border-dashed border-amber-500/10"></div>
+    <div class="v-key pointer-events-none absolute inset-x-16 top-3.5"></div>
+    <div class="v-key pointer-events-none absolute inset-x-16 bottom-3.5"></div>
+    <svg class="pointer-events-none absolute h-16 w-16 sm:h-20 sm:w-20 left-1 top-1" viewBox="0 0 80 80" fill="none" aria-hidden="true"><path d="M4 76V16Q4 4 16 4H76" stroke="#c9a85b" stroke-width="2.4"/><path d="M12 76V24Q12 12 24 12H76" stroke="#c9a85b" stroke-opacity=".5" stroke-width="1"/><path d="M22 22Q34 22 34 34Q34 44 24 44Q16 44 16 36" stroke="#e8d9aa" stroke-width="1.6" stroke-linecap="round"/><circle cx="22" cy="22" r="3.2" fill="#34d399"/><path d="M44 12Q52 20 60 12M12 44Q20 52 12 60" stroke="#c9a85b" stroke-width="1.4" stroke-linecap="round"/></svg>
+    <svg class="pointer-events-none absolute h-16 w-16 sm:h-20 sm:w-20 right-1 top-1 -scale-x-100" viewBox="0 0 80 80" fill="none" aria-hidden="true"><path d="M4 76V16Q4 4 16 4H76" stroke="#c9a85b" stroke-width="2.4"/><path d="M12 76V24Q12 12 24 12H76" stroke="#c9a85b" stroke-opacity=".5" stroke-width="1"/><path d="M22 22Q34 22 34 34Q34 44 24 44Q16 44 16 36" stroke="#e8d9aa" stroke-width="1.6" stroke-linecap="round"/><circle cx="22" cy="22" r="3.2" fill="#34d399"/><path d="M44 12Q52 20 60 12M12 44Q20 52 12 60" stroke="#c9a85b" stroke-width="1.4" stroke-linecap="round"/></svg>
+    <svg class="pointer-events-none absolute h-16 w-16 sm:h-20 sm:w-20 bottom-1 left-1 -scale-y-100" viewBox="0 0 80 80" fill="none" aria-hidden="true"><path d="M4 76V16Q4 4 16 4H76" stroke="#c9a85b" stroke-width="2.4"/><path d="M12 76V24Q12 12 24 12H76" stroke="#c9a85b" stroke-opacity=".5" stroke-width="1"/><path d="M22 22Q34 22 34 34Q34 44 24 44Q16 44 16 36" stroke="#e8d9aa" stroke-width="1.6" stroke-linecap="round"/><circle cx="22" cy="22" r="3.2" fill="#34d399"/><path d="M44 12Q52 20 60 12M12 44Q20 52 12 60" stroke="#c9a85b" stroke-width="1.4" stroke-linecap="round"/></svg>
+    <svg class="pointer-events-none absolute h-16 w-16 sm:h-20 sm:w-20 bottom-1 right-1 -scale-x-100 -scale-y-100" viewBox="0 0 80 80" fill="none" aria-hidden="true"><path d="M4 76V16Q4 4 16 4H76" stroke="#c9a85b" stroke-width="2.4"/><path d="M12 76V24Q12 12 24 12H76" stroke="#c9a85b" stroke-opacity=".5" stroke-width="1"/><path d="M22 22Q34 22 34 34Q34 44 24 44Q16 44 16 36" stroke="#e8d9aa" stroke-width="1.6" stroke-linecap="round"/><circle cx="22" cy="22" r="3.2" fill="#34d399"/><path d="M44 12Q52 20 60 12M12 44Q20 52 12 60" stroke="#c9a85b" stroke-width="1.4" stroke-linecap="round"/></svg>
+
+    <!-- ambient Greek runes -->
+    <svg class="v-rune  pointer-events-none absolute left-3 top-28 sm:left-8 h-14 w-14 sm:h-20 sm:w-20" style="animation-delay:0s" viewBox="0 0 64 64" aria-hidden="true"><text x="32" y="50" text-anchor="middle" font-size="54" font-family="'Times New Roman',Georgia,serif" fill="none" stroke="#34d399" stroke-width="1.3">Ω</text></svg>
+    <svg class="v-rune  pointer-events-none absolute right-3 top-40 sm:right-10 h-14 w-14 sm:h-20 sm:w-20" style="animation-delay:-2s" viewBox="0 0 64 64" aria-hidden="true"><text x="32" y="50" text-anchor="middle" font-size="54" font-family="'Times New Roman',Georgia,serif" fill="none" stroke="#34d399" stroke-width="1.3">Ψ</text></svg>
+    <svg class="v-rune  pointer-events-none absolute left-4 bottom-40 sm:left-12 h-12 w-12 sm:h-16 sm:w-16" style="animation-delay:-4s" viewBox="0 0 64 64" aria-hidden="true"><text x="32" y="50" text-anchor="middle" font-size="54" font-family="'Times New Roman',Georgia,serif" fill="none" stroke="#34d399" stroke-width="1.3">Φ</text></svg>
+    <svg class="v-rune  pointer-events-none absolute right-4 bottom-24 sm:right-14 h-12 w-12 sm:h-16 sm:w-16" style="animation-delay:-1s" viewBox="0 0 64 64" aria-hidden="true"><text x="32" y="50" text-anchor="middle" font-size="54" font-family="'Times New Roman',Georgia,serif" fill="none" stroke="#34d399" stroke-width="1.3">Δ</text></svg>
+    <svg class="v-rune hidden sm:block pointer-events-none absolute left-1/3 bottom-6 h-12 w-12" style="animation-delay:-3s" viewBox="0 0 64 64" aria-hidden="true"><text x="32" y="50" text-anchor="middle" font-size="54" font-family="'Times New Roman',Georgia,serif" fill="none" stroke="#34d399" stroke-width="1.3">Σ</text></svg>
+    <svg class="v-rune hidden sm:block pointer-events-none absolute right-1/3 top-8 h-12 w-12" style="animation-delay:-5s" viewBox="0 0 64 64" aria-hidden="true"><text x="32" y="50" text-anchor="middle" font-size="54" font-family="'Times New Roman',Georgia,serif" fill="none" stroke="#34d399" stroke-width="1.3">Θ</text></svg>
+
+    <!-- drifting embers -->
+    <i class="v-ember" style="left:6%;animation-delay:-0s;animation-duration:9s"></i>
+    <i class="v-ember" style="left:15%;animation-delay:-3s;animation-duration:12s"></i>
+    <i class="v-ember" style="left:24%;animation-delay:-6s;animation-duration:10s"></i>
+    <i class="v-ember" style="left:33%;animation-delay:-1s;animation-duration:13s"></i>
+    <i class="v-ember" style="left:42%;animation-delay:-8s;animation-duration:9s"></i>
+    <i class="v-ember" style="left:51%;animation-delay:-4s;animation-duration:11s"></i>
+    <i class="v-ember" style="left:60%;animation-delay:-7s;animation-duration:12s"></i>
+    <i class="v-ember" style="left:69%;animation-delay:-2s;animation-duration:10s"></i>
+    <i class="v-ember" style="left:78%;animation-delay:-5s;animation-duration:13s"></i>
+    <i class="v-ember" style="left:86%;animation-delay:-9s;animation-duration:9s"></i>
+    <i class="v-ember" style="left:93%;animation-delay:-3s;animation-duration:11s"></i>
+    <i class="v-ember" style="left:47%;animation-delay:-10s;animation-duration:14s"></i>
+
+    <!-- header -->
+    <header class="relative z-10 text-center">
+     <svg class="mx-auto mb-3 h-14 w-14" viewBox="0 0 64 64" fill="none" aria-hidden="true"><circle cx="32" cy="32" r="28" stroke="#c9a85b" stroke-width="1.6"/><circle cx="32" cy="32" r="22" stroke="#34d399" stroke-opacity=".6" stroke-dasharray="2 4"/><path d="M36 8L20 36H31L27 56L45 27H34Z" fill="#f5d77a" stroke="#6b5020" stroke-width="1.2" stroke-linejoin="round"/></svg>
+     <h2 class="title v-title">The Sky King's Archives</h2>
+     <div class="mx-auto mt-4 flex max-w-xs items-center gap-3" aria-hidden="true"><span class="h-px flex-1" style="background:linear-gradient(90deg,transparent,#c9a85b)"></span><span style="color:#34d399;text-shadow:0 0 10px #10b981">Ω</span><span class="h-px flex-1" style="background:linear-gradient(90deg,#c9a85b,transparent)"></span></div>
+     <p class="mt-3 text-center italic" style="font-family:'IM Fell English',serif;color:#a8c9b8">Three sealed scrolls. Break a seal to read.</p>
+    </header>
+
+    <!-- scroll cases -->
+    <div class="relative z-10 mx-auto mt-10 flex max-w-3xl flex-col gap-6">
+
+   <!-- ============ SCROLL I ============ -->
+   <div class="rv" style="transition-delay:0.2s">
+    <div class="v-case">
+     <input type="checkbox" id="scroll-1" class="peer hidden">
+     <label for="scroll-1" class="v-leather group relative flex cursor-pointer select-none items-center gap-4 overflow-hidden rounded-xl px-8 py-5 transition duration-500 hover:-translate-y-1 sm:gap-6 sm:px-14 sm:py-6">
+      <span class="v-strap absolute inset-y-0 left-3 w-4 sm:left-5 sm:w-5"></span>
+      <span class="v-strap absolute inset-y-0 left-[30%] hidden w-3 sm:block"></span>
+      <span class="v-strap absolute inset-y-0 right-[30%] hidden w-3 sm:block"></span>
+      <span class="v-strap absolute inset-y-0 right-3 w-4 sm:right-5 sm:w-5"></span>
+      <span class="v-shine pointer-events-none absolute inset-0"></span>
+      <span class="v-seal relative z-10 flex h-14 w-14 flex-none items-center justify-center rounded-full cz text-xl sm:h-16 sm:w-16 sm:text-2xl">I</span>
+      <span class="relative z-10 flex-1">
+       <span class="cz block text-[.62rem] tracking-[.4em]" style="color:#f5d77a">SCROLL I</span>
+       <span class="cz mt-1 block text-xl sm:text-2xl" style="color:#fbefc6;text-shadow:0 2px 0 #000a">The Half-Blood Files</span>
+       <span class="mt-1 block text-sm italic" style="font-family:'IM Fell English',serif;color:#d9c08a">Favourite chronicles · unshakeable loyalty</span>
+      </span>
+      <span class="relative z-10"><svg class="v-chev h-6 w-6 flex-none transition-transform duration-500" viewBox="0 0 24 24" fill="none" stroke="#f5d77a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
+     </label>
+     <div class="origin-top max-h-0 scale-y-95 overflow-hidden opacity-0 transition-all duration-700 ease-in-out peer-checked:max-h-[400px] peer-checked:scale-y-100 peer-checked:opacity-100">
+      <div class="mx-3 flex max-h-[400px] flex-col sm:mx-10">
+       <span class="v-wood relative z-10 block h-5 flex-none rounded-full"><i class="v-knob absolute -left-2 -top-1 h-7 w-4 rounded-md"></i><i class="v-knob absolute -right-2 -top-1 h-7 w-4 rounded-md"></i></span>
+       <div class="v-parch v-scrollbar min-h-0 flex-1 overflow-y-auto px-6 py-6 sm:px-12">
+        <p class="v-p v-drop mb-6">Some heroes are measured by prophecies. This one is measured by who stands behind him. Where his friends go, he goes; when the storm turns, he is the last to leave the line. These are the stories he returns to, and each one, underneath the monsters and the gods, is about the people you refuse to abandon.</p>
+        <h4 class="v-h">I · Percy Jackson &amp; the Olympians</h4>
+        <p class="v-p">A restless boy discovers that the gods of Olympus are alive, still quarrelling, and that he is one of their children. Sea-green courage, sharp sarcasm and a friendship that holds up under the whole sky.</p>
+        <p class="mb-5 mt-2 flex flex-wrap gap-1.5"><span class="v-chip">The Lightning Thief</span><span class="v-chip">The Sea of Monsters</span><span class="v-chip">The Titan's Curse</span><span class="v-chip">The Battle of the Labyrinth</span><span class="v-chip">The Last Olympian</span><span class="v-chip">The Chalice of the Gods</span></p>
+        <h4 class="v-h">II · The Kane Chronicles</h4>
+        <p class="v-p">Two siblings, one disastrous night at a museum, and the old magic of Egypt waking up. The gods of the Nile need young hands, and a family learns to be brave together.</p>
+        <p class="mb-5 mt-2 flex flex-wrap gap-1.5"><span class="v-chip">The Red Pyramid</span><span class="v-chip">The Throne of Fire</span><span class="v-chip">The Serpent's Shadow</span></p>
+        <h4 class="v-h">III · Magnus Chase &amp; the Gods of Asgard</h4>
+        <p class="v-p">A teenager living on the streets of Boston ends up in the halls of Valhalla. Norse gods, a runaway hammer and an unlikely crew who turn out to be family.</p>
+        <p class="mb-5 mt-2 flex flex-wrap gap-1.5"><span class="v-chip">The Sword of Summer</span><span class="v-chip">The Hammer of Thor</span><span class="v-chip">The Ship of the Dead</span></p>
+        <h4 class="v-h">IV · The Heroes of Olympus</h4>
+        <p class="v-p">Greek and Roman demigods have never trusted each other, and a prophecy says they must. Seven heroes, one flying warship and a long road to the heart of the earth.</p>
+        <p class="mb-5 mt-2 flex flex-wrap gap-1.5"><span class="v-chip">The Lost Hero</span><span class="v-chip">The Son of Neptune</span><span class="v-chip">The Mark of Athena</span><span class="v-chip">The House of Hades</span><span class="v-chip">The Blood of Olympus</span></p>
+        <h4 class="v-h">V · The Trials of Apollo</h4>
+        <p class="v-p">A god falls to earth as a mortal teenager and has to learn what everyone else already knew: courage is easier when you are not alone.</p>
+        <p class="mb-5 mt-2 flex flex-wrap gap-1.5"><span class="v-chip">The Hidden Oracle</span><span class="v-chip">The Dark Prophecy</span><span class="v-chip">The Burning Maze</span><span class="v-chip">The Tyrant's Tomb</span><span class="v-chip">The Tower of Nero</span></p>
+       </div>
+       <span class="v-wood relative z-10 block h-5 flex-none rounded-full"><i class="v-knob absolute -left-2 -top-1 h-7 w-4 rounded-md"></i><i class="v-knob absolute -right-2 -top-1 h-7 w-4 rounded-md"></i></span>
+      </div>
+     </div>
+    </div>
+   </div>
+
+   <!-- ============ SCROLL II ============ -->
+   <div class="rv" style="transition-delay:0.4s">
+    <div class="v-case">
+     <input type="checkbox" id="scroll-2" class="peer hidden">
+     <label for="scroll-2" class="v-leather group relative flex cursor-pointer select-none items-center gap-4 overflow-hidden rounded-xl px-8 py-5 transition duration-500 hover:-translate-y-1 sm:gap-6 sm:px-14 sm:py-6">
+      <span class="v-strap absolute inset-y-0 left-3 w-4 sm:left-5 sm:w-5"></span>
+      <span class="v-strap absolute inset-y-0 left-[30%] hidden w-3 sm:block"></span>
+      <span class="v-strap absolute inset-y-0 right-[30%] hidden w-3 sm:block"></span>
+      <span class="v-strap absolute inset-y-0 right-3 w-4 sm:right-5 sm:w-5"></span>
+      <span class="v-shine pointer-events-none absolute inset-0"></span>
+      <span class="v-seal relative z-10 flex h-14 w-14 flex-none items-center justify-center rounded-full cz text-xl sm:h-16 sm:w-16 sm:text-2xl">II</span>
+      <span class="relative z-10 flex-1">
+       <span class="cz block text-[.62rem] tracking-[.4em]" style="color:#f5d77a">SCROLL II</span>
+       <span class="cz mt-1 block text-xl sm:text-2xl" style="color:#fbefc6;text-shadow:0 2px 0 #000a">The Titan Discipline</span>
+       <span class="mt-1 block text-sm italic" style="font-family:'IM Fell English',serif;color:#d9c08a">Perseverance · consistency · always there</span>
+      </span>
+      <span class="relative z-10"><svg class="v-chev h-6 w-6 flex-none transition-transform duration-500" viewBox="0 0 24 24" fill="none" stroke="#f5d77a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
+     </label>
+     <div class="origin-top max-h-0 scale-y-95 overflow-hidden opacity-0 transition-all duration-700 ease-in-out peer-checked:max-h-[400px] peer-checked:scale-y-100 peer-checked:opacity-100">
+      <div class="mx-3 flex max-h-[400px] flex-col sm:mx-10">
+       <span class="v-wood relative z-10 block h-5 flex-none rounded-full"><i class="v-knob absolute -left-2 -top-1 h-7 w-4 rounded-md"></i><i class="v-knob absolute -right-2 -top-1 h-7 w-4 rounded-md"></i></span>
+       <div class="v-parch v-scrollbar min-h-0 flex-1 overflow-y-auto px-6 py-6 sm:px-12">
+        <!-- ✏️ EDIT: replace the placeholder text below -->
+        <h4 class="v-h">Never Giving Up</h4>
+        <p class="v-p mb-5">Placeholder: Fourth quarter, third set, the hundredth rep. The answer is the same every time. Again.</p>
+        <h4 class="v-h">Always There For You</h4>
+        <p class="v-p mb-5">Placeholder: The phone rings at midnight. He picks up before the second ring, and he does not ask why.</p>
+        <h4 class="v-h">Elite Level Discipline</h4>
+        <p class="v-p mb-5">Placeholder: Five a.m. is not an hour, it is a decision, and he makes it every single day without applause.</p>
+       </div>
+       <span class="v-wood relative z-10 block h-5 flex-none rounded-full"><i class="v-knob absolute -left-2 -top-1 h-7 w-4 rounded-md"></i><i class="v-knob absolute -right-2 -top-1 h-7 w-4 rounded-md"></i></span>
+      </div>
+     </div>
+    </div>
+   </div>
+
+   <!-- ============ SCROLL III ============ -->
+   <div class="rv" style="transition-delay:0.6s">
+    <div class="v-case">
+     <input type="checkbox" id="scroll-3" class="peer hidden">
+     <label for="scroll-3" class="v-leather group relative flex cursor-pointer select-none items-center gap-4 overflow-hidden rounded-xl px-8 py-5 transition duration-500 hover:-translate-y-1 sm:gap-6 sm:px-14 sm:py-6">
+      <span class="v-strap absolute inset-y-0 left-3 w-4 sm:left-5 sm:w-5"></span>
+      <span class="v-strap absolute inset-y-0 left-[30%] hidden w-3 sm:block"></span>
+      <span class="v-strap absolute inset-y-0 right-[30%] hidden w-3 sm:block"></span>
+      <span class="v-strap absolute inset-y-0 right-3 w-4 sm:right-5 sm:w-5"></span>
+      <span class="v-shine pointer-events-none absolute inset-0"></span>
+      <span class="v-seal relative z-10 flex h-14 w-14 flex-none items-center justify-center rounded-full cz text-xl sm:h-16 sm:w-16 sm:text-2xl">III</span>
+      <span class="relative z-10 flex-1">
+       <span class="cz block text-[.62rem] tracking-[.4em]" style="color:#f5d77a">SCROLL III</span>
+       <span class="cz mt-1 block text-xl sm:text-2xl" style="color:#fbefc6;text-shadow:0 2px 0 #000a">The Sky Court Stratagems</span>
+       <span class="mt-1 block text-sm italic" style="font-family:'IM Fell English',serif;color:#d9c08a">Court intelligence · controlling the airspace</span>
+      </span>
+      <span class="relative z-10"><svg class="v-chev h-6 w-6 flex-none transition-transform duration-500" viewBox="0 0 24 24" fill="none" stroke="#f5d77a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
+     </label>
+     <div class="origin-top max-h-0 scale-y-95 overflow-hidden opacity-0 transition-all duration-700 ease-in-out peer-checked:max-h-[400px] peer-checked:scale-y-100 peer-checked:opacity-100">
+      <div class="mx-3 flex max-h-[400px] flex-col sm:mx-10">
+       <span class="v-wood relative z-10 block h-5 flex-none rounded-full"><i class="v-knob absolute -left-2 -top-1 h-7 w-4 rounded-md"></i><i class="v-knob absolute -right-2 -top-1 h-7 w-4 rounded-md"></i></span>
+       <div class="v-parch v-scrollbar min-h-0 flex-1 overflow-y-auto px-6 py-6 sm:px-12">
+        <!-- ✏️ EDIT: replace the placeholder text below -->
+        <h4 class="v-h">101 Guide on How to Cook</h4>
+        <p class="v-p mb-5">Placeholder: Lesson one, heat first and panic never. Lesson two, taste as you go. Lesson three, nobody leaves the table hungry.</p>
+        <h4 class="v-h">Valour Too Easy</h4>
+        <p class="v-p mb-5">Placeholder: Others call it courage. He calls it a Tuesday. The airspace above the court answers to him.</p>
+        <h4 class="v-h">Rim On Lock</h4>
+        <p class="v-p mb-5">Placeholder: Drive, rise, finish. The rim has been informed, and it has accepted its fate.</p>
+       </div>
+       <span class="v-wood relative z-10 block h-5 flex-none rounded-full"><i class="v-knob absolute -left-2 -top-1 h-7 w-4 rounded-md"></i><i class="v-knob absolute -right-2 -top-1 h-7 w-4 rounded-md"></i></span>
+      </div>
+     </div>
+    </div>
+   </div>
+    </div>
+
+    <p class="cz relative z-10 mt-10 text-center text-[.6rem] tracking-[.5em]" style="color:#6b8a7c">SEALED BY THE ORACLE</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- CAMPFIRE · PROPHECY -->
+<section id="campfire" class="scene">
+ <div class="sky" aria-hidden="true"><i class="moon"></i><div class="treeline"></div></div>
+ <div class="cf-wrap">
+  <div class="cf-head">
+   <p class="cz text-xs tracking-[.4em]" style="color:var(--bronze)">THE CAMPFIRE</p>
+   <h2 class="title" style="font-size:clamp(1.5rem,5vw,2.5rem)">Gather, Demigods</h2>
+  </div>
+  <div class="stage-wrap"><div class="fire-stage" id="stageCF"></div></div>
+  <div class="cf-panel" id="chironPanel">
+   <p class="cz text-xs tracking-[.35em]" style="color:var(--bronze)">CHIRON · MENTOR</p>
+   <p class="speech" id="chironSpeech"></p>
+   <button class="btn" id="beginQuest">ACCEPT THE QUEST →</button>
+  </div>
+ </div>
+ <div class="whisper-layer" id="whisperLayer"></div>
+
+ <!-- prophecy overlay -->
+ <div class="overlay" id="prophecyOverlay">
+  <div class="blue-scroll">
+   <div class="mist-a"></div>
+   <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+   <svg class="oracle-eye" viewBox="0 0 80 40" fill="none" aria-hidden="true"><path d="M4 20Q40 -6 76 20Q40 46 4 20Z" stroke="#c9a85b" stroke-width="1.6"/><circle cx="40" cy="20" r="9" stroke="#7fc4ff" stroke-width="1.4"/><circle cx="40" cy="20" r="3.4" fill="#f0d68a"/></svg>
+   <p class="oracle-title">THE ORACLE OF DELPHI</p>
+   <div class="rule"></div>
+   <div id="prophecyLines"></div>
+   <div class="scroll-cta" id="scrollCta"><button class="btn" id="continueProphecy">CONTINUE THE QUEST</button></div>
+  </div>
+ </div>
+</section>
+
+<!-- QUEST -->
+<section id="quest" class="scene">
+ <div class="sky" aria-hidden="true"><i class="moon"></i><div class="treeline"></div></div>
+ <div class="q-wrap">
+  <div class="q-head">
+   <p class="cz text-xs tracking-[.4em]" style="color:var(--bronze)">THE QUEST OF THE ELEVEN BOLTS</p>
+   <div id="boltCounter"></div>
+   <p id="boltNum">0 / 11</p>
+   <p class="q-hint">Tap a friend to claim their bolt.</p>
+  </div>
+  <div class="fire-stage" id="stageQ"></div>
+  <div class="chiron-toast" id="chironToast">
+   <p class="cz text-xs tracking-[.35em]" style="color:var(--bronze)">CHIRON</p>
+   <p id="chironToastText" style="font-family:'IM Fell English',serif;font-style:italic;color:#e8d9aa;margin-top:.35rem"></p>
+  </div>
+ </div>
+</section>
+
+<!-- FINAL EMERALD SCROLL -->
+<div id="finalOverlay">
+ <div class="emerald-wrap">
+  <span class="rod"><i></i><i></i></span>
+  <div class="emerald-scroll">
+   <i class="sp" style="--l:8%;--d:-0s;--t:7s"></i><i class="sp" style="--l:17%;--d:-3s;--t:9s"></i><i class="sp" style="--l:26%;--d:-5s;--t:8s"></i><i class="sp" style="--l:35%;--d:-1s;--t:10s"></i><i class="sp" style="--l:44%;--d:-6s;--t:7s"></i><i class="sp" style="--l:53%;--d:-2s;--t:9s"></i><i class="sp" style="--l:62%;--d:-4s;--t:8s"></i><i class="sp" style="--l:71%;--d:-7s;--t:10s"></i><i class="sp" style="--l:80%;--d:-1s;--t:7s"></i><i class="sp" style="--l:89%;--d:-5s;--t:9s"></i><i class="sp" style="--l:14%;--d:-8s;--t:11s"></i><i class="sp" style="--l:76%;--d:-9s;--t:11s"></i>
+   <div class="glow-text">
+    <svg class="final-bolt" viewBox="0 0 60 100" aria-hidden="true"><use href="#bolt"/></svg>
+    <p class="cz text-[.62rem] tracking-[.55em] mb-5" style="color:#c9a85b">THE QUEST IS COMPLETE</p>
+    <h2 style="font-family:Marcellus,serif;color:#e8d9aa;font-size:clamp(1.8rem,6vw,3rem);line-height:1.2">Happy 17th Birthday</h2>
+    <div style="width:140px;height:1px;margin:1.4rem auto;background:linear-gradient(90deg,transparent,#c9a85b,transparent)"></div>
+    <p style="color:#b9e0c8;line-height:1.95;font-size:1rem">You gathered all eleven bolts, Son of Zeus. The sky rumbles in your honor, and every friend at this fire stands with you. May your eighteenth year strike true, bright, and loud.</p>
+    <p class="mt-6 text-[.65rem] tracking-[.3em]" style="color:#8fc4a3">— WITH LOVE, FROM ALL YOUR FRIENDS AT CAMP HALF-BLOOD</p>
+   </div>
+   <button class="btn" id="returnCamp">RETURN TO CAMP</button>
+  </div>
+  <span class="rod"><i></i><i></i></span>
+ </div>
+</div>
+
+<div id="modal"><div class="msg-scroll">
+ <span class="rod"><i></i><i></i></span>
+ <div class="paper"><div class="tape"></div>
+  <button id="x" aria-label="Close" style="position:absolute;top:6px;right:12px;background:none;border:0;font-size:1.5rem;cursor:pointer;color:#2a1d10">✕</button>
+  <svg class="msg-bolt" viewBox="0 0 60 100" aria-hidden="true"><use href="#bolt"/></svg>
+  <div id="mh"></div><div class="msg-rule"></div><div id="mt"></div><div id="mf"></div></div>
+ <span class="rod"><i></i><i></i></span>
+</div></div>
+
+<script>
+/* ===== EDIT HERE ===== */
+const MSGS=[
+ ["Friend I","Placeholder: write your message here. Mention a favourite memory with him."],
+ ["Friend II","Placeholder: happy birthday! Add an inside joke."],
+ ["Friend III","Placeholder: what do you admire about him?"],
+ ["Friend IV","Placeholder: a clutch moment you'll never forget."],
+ ["Friend V","Placeholder: your wish for his eighteenth year."],
+ ["Friend VI","Placeholder: thank him for something."],
+ ["Friend VII","Placeholder: a funny story from school."],
+ ["Friend VIII","Placeholder: a book he should read next."],
+ ["Friend IX","Placeholder: a prophecy for his future."],
+ ["Friend X","Placeholder: a gentle roast, then a compliment."],
+ ["Friend XI","Placeholder: close out with your warmest wish."]];
+const R=["I","II","III","IV","V","VI","VII","VIII","IX","X","XI"];
+
+const STATS={
+ Basketball:[["Matches played",148],["Matches won",97],["Matches lost",51],["Points per game",14.2,1],["Rebounds per game",6.8,1],["Assists per game",3.9,1],["Three-point accuracy",34.1,1,"%"],["Best game (points)",31],["Tournaments won",4]],
+ Badminton:[["Matches played",126],["Matches won",88],["Matches lost",38],["Singles titles",3],["Doubles titles",5],["Longest rally (shots)",47],["Smash speed",214," km/h"],["Service aces",212],["Points per match",19.6,1]]};
+const WINRATE={Basketball:65.5,Badminton:69.8};
+const YEARS={Basketball:[14,18,22,19,24],Badminton:[12,16,21,17,22]};
+const PROPHECY=[
+ "Eleven bolts of heaven lie scattered, hidden by hands that love you true.",
+ "The son of the sky must seek them out, through storm and fire and friend.",
+ "A circle of eleven stands at the flame, each holding a piece of the storm.",
+ "When the last bolt is claimed and the thunder rolls, the sky will sing his name.",
+ "Beware the quiet before the strike — the seventeenth year dawns bright and bold."
+];
+const CHIRON_QUEST="Hear me, demigods — and hush now. The Oracle has spoken, and her words do not fall upon deaf ears. Eleven bolts of the Thunderer lie hidden among you, each one entrusted to a friend at this very fire. Seek them out, one by one. Claim all eleven, and prove yourself worthy of the storm that runs in your blood. The quest begins now.";
+
+/* ================= scene switching ================= */
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const doors=$('#doors'), lit=$('#lit');
+let cur='intro';
+const visited=new Set();
+
+function flash(){lit.classList.remove('go');void lit.offsetWidth;lit.classList.add('go')}
+
+function go(id){
+ if(id==='arenas'||id==='archives') visited.add(id);
+ doors.classList.add('shut');
+ setTimeout(()=>{doors.classList.add('thud');setTimeout(()=>doors.classList.remove('thud'),450)},950);
+ setTimeout(()=>{
+  $$('.scene').forEach(s=>s.classList.remove('on'));
+  $('#'+id).classList.add('on');cur=id;scrollTo(0,0);
+  $('#back').style.display=(id==='intro'||id==='camp')?'none':'block';
+  if(id==='arenas')runStats();
+  if(id==='camp')updateCamp();
+  if(id==='campfire')runCampfire();
+  if(id==='quest')runQuest();
+  setTimeout(()=>doors.classList.remove('shut'),350);
+ },1150);
+}
+$('#back').onclick=()=>go('camp');
+
+/* ================= intro ================= */
+const stage=$('#stage');
+const boltSVG='<svg class="draw" viewBox="0 0 60 100" width="64" height="106"><path d="M38 2 L8 56 H27 L17 98 L53 38 H33 Z" fill="none" stroke="#9c7a38" stroke-width="3" stroke-linejoin="round"/></svg>';
+const STEPS=[
+ ['<div class="line">You are 16 years old.</div>',2800,0],
+ ['<div class="line">You are now <span class="num"><b>1</b></span><span class="num r"><b>6</b><b>7</b></span> years old.</div>',4200,1],
+ [boltSVG+'<div class="line">You are the son of Zeus.</div>',3600,1],
+ ['<div class="demi">DEMIGOD</div>',2600,1]];
+(async()=>{
+ for(const [h,d,f] of STEPS){
+  stage.classList.add('out');await new Promise(r=>setTimeout(r,600));
+  stage.innerHTML=h;stage.classList.remove('out');
+  if(f)setTimeout(flash,900);
+  await new Promise(r=>setTimeout(r,d));
+ }
+ $('#go').style.opacity=1;
+})();
+$('#hb').onclick=()=>{flash();go('camp')};
+
+/* ================= camp cabins ================= */
+const CABS=[
+ {id:"arenas",n:"I",t:"The Twin Arenas",sub:"A place of combat and glory"},
+ {id:"archives",n:"II",t:"The Sky King's Archives",sub:"A sanctuary of scrolls and stories"}
+];
+$('#cabins').innerHTML=CABS.map((c,i)=>{
+ const isArena=i===0;
+ return `<button class="cabin" data-go="${c.id}" aria-label="Enter ${c.t}">
+<svg viewBox="-10 -10 320 272" class="w-full max-w-[300px] mx-auto">
+<defs><linearGradient id="roofA${i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${isArena?'#5a1e1e':'#27405c'}"/><stop offset="1" stop-color="#1a120b"/></linearGradient></defs>
+${isArena?`
+<g fill="#1a0e08"><polygon points="-14,236 8,120 20,150 30,100 44,236"/><polygon points="268,236 280,110 292,150 304,96 322,236"/></g>
+<rect x="206" y="44" width="26" height="76" fill="url(#stone)" stroke="#16191d" stroke-width="2"/>
+<rect x="202" y="38" width="34" height="9" fill="#2a2e34" stroke="#16191d" stroke-width="2"/>
+<circle class="smoke" cx="219" cy="34" r="7" fill="#9aa6b2"/><circle class="smoke" style="animation-delay:-2s" cx="219" cy="34" r="7" fill="#9aa6b2"/>
+<rect x="22" y="212" width="256" height="24" fill="url(#stone)" stroke="#16191d" stroke-width="2"/>
+<rect x="34" y="104" width="232" height="110" fill="url(#logs)"/>
+<polygon points="34,104 150,32 266,104" fill="url(#roofA${i})"/>
+<rect x="26" y="104" width="16" height="110" fill="url(#ends)"/><rect x="258" y="104" width="16" height="110" fill="url(#ends)"/>
+<rect x="50" y="110" width="36" height="100" fill="#5a1e1e" opacity=".85"/><rect x="54" y="114" width="28" height="92" fill="none" stroke="#c9a85b" stroke-width="1.5"/><path d="M54 150 L68 170 L82 150" stroke="#c9a85b" stroke-width="1.5" fill="none"/>
+<rect x="214" y="110" width="36" height="100" fill="#5a1e1e" opacity=".85"/><rect x="218" y="114" width="28" height="92" fill="none" stroke="#c9a85b" stroke-width="1.5"/><path d="M218 150 L232 170 L246 150" stroke="#c9a85b" stroke-width="1.5" fill="none"/>
+<g stroke="#c9a85b" stroke-width="2.5" fill="none"><path d="M110 118 L140 88 M110 88 L140 118"/><circle cx="125" cy="103" r="4" fill="#5a1e1e" stroke="#c9a85b" stroke-width="1.5"/></g>
+<rect x="128" y="62" width="44" height="28" fill="#1d150e" stroke="#7a5d2c" stroke-width="2"/><text x="150" y="83" text-anchor="middle" font-family="Marcellus" font-size="18" fill="#b99a55">${c.n}</text>
+<polygon points="-6,116 150,18 306,116 300,124 150,32 0,124" fill="url(#shg)" stroke="#0c0e11" stroke-width="2"/>
+<polygon points="14,128 286,128 298,150 2,150" fill="url(#shg)" stroke="#0c0e11" stroke-width="2"/>
+<rect x="14" y="150" width="272" height="8" fill="#2b1f15"/><rect x="14" y="158" width="272" height="14" fill="url(#shd)"/>
+<rect x="22" y="150" width="9" height="64" fill="#3b2c1f"/><rect x="269" y="150" width="9" height="64" fill="#3b2c1f"/>
+<rect x="10" y="212" width="280" height="8" fill="#2a1e14"/><rect x="112" y="220" width="76" height="7" fill="#3a2c1f"/><rect x="104" y="227" width="92" height="7" fill="#33261a"/>
+<g class="win"><rect x="50" y="166" width="44" height="34" fill="#5a1e1e" opacity=".45"/><rect x="206" y="166" width="44" height="34" fill="#5a1e1e" opacity=".45"/></g>
+<g fill="none" stroke="#1c130c" stroke-width="4"><rect x="50" y="166" width="44" height="34"/><rect x="206" y="166" width="44" height="34"/><path d="M72 166V200M50 183H94M228 166V200M206 183H250" stroke-width="3"/></g>
+<rect x="122" y="158" width="56" height="56" fill="url(#wg)"/>
+<g class="door"><rect x="122" y="158" width="56" height="56" fill="#3a1a1a" stroke="#120c07" stroke-width="3"/><path d="M136 158V214M150 158V214M164 158V214" stroke="#1a120b" stroke-width="1.5"/><rect x="122" y="170" width="56" height="4" fill="#15171a"/><rect x="122" y="198" width="56" height="4" fill="#15171a"/><circle cx="168" cy="188" r="3.5" fill="none" stroke="#8a8f96" stroke-width="1.6"/></g>
+<path d="M100 158V168" stroke="#111"/><circle class="lant" cx="100" cy="176" r="30" fill="url(#glow)"/><rect class="lant" x="95" y="168" width="10" height="14" fill="#e0a840" stroke="#15100a"/>
+<g class="lant"><ellipse cx="100" cy="172" rx="5" ry="9" fill="#ff8c00" opacity=".7"/><ellipse cx="100" cy="167" rx="3" ry="6" fill="#ffd700" opacity=".85"/></g>
+<g fill="#6a4e35" stroke="#2a1d13"><circle cx="-2" cy="207" r="6"/><circle cx="10" cy="207" r="6"/><circle cx="4" cy="196" r="6"/></g>
+<ellipse class="mist" cx="150" cy="238" rx="190" ry="14" fill="#8fa0b0" opacity=".14" filter="url(#blur)"/>
+`:`
+<g fill="#0a1410"><polygon points="-14,236 8,120 20,150 30,100 44,236"/><polygon points="268,236 280,110 292,150 304,96 322,236"/></g>
+<rect x="206" y="44" width="26" height="76" fill="url(#stone)" stroke="#16191d" stroke-width="2"/><rect x="202" y="38" width="34" height="9" fill="#2a2e34" stroke="#16191d" stroke-width="2"/>
+<circle class="smoke" cx="219" cy="34" r="7" fill="#9aa6b2"/><circle class="smoke" style="animation-delay:-2s" cx="219" cy="34" r="7" fill="#9aa6b2"/><circle class="smoke" style="animation-delay:-4s" cx="219" cy="34" r="7" fill="#9aa6b2"/>
+<rect x="22" y="212" width="256" height="24" fill="url(#stone)" stroke="#16191d" stroke-width="2"/>
+<rect x="34" y="104" width="232" height="110" fill="url(#logs)"/>
+<polygon points="34,104 150,32 266,104" fill="url(#roofA${i})"/>
+<rect x="26" y="104" width="16" height="110" fill="url(#ends)"/><rect x="258" y="104" width="16" height="110" fill="url(#ends)"/>
+<g class="win">
+<path d="M50 200 L50 172 Q72 158 94 172 L94 200 Z" fill="#27405c" opacity=".55"/>
+<path d="M206 200 L206 172 Q228 158 250 172 L250 200 Z" fill="#27405c" opacity=".55"/>
+</g>
+<g fill="none" stroke="#1c130c" stroke-width="3">
+<path d="M50 200 L50 172 Q72 158 94 172 L94 200 Z"/>
+<path d="M206 200 L206 172 Q228 158 250 172 L250 200 Z"/>
+<path d="M72 168V200M50 184H94M228 168V200M206 184H250" stroke-width="2"/>
+</g>
+<g transform="translate(110,110)"><rect x="0" y="0" width="30" height="40" fill="#d9ceb6" stroke="#7a5d2c" stroke-width="1"/><path d="M4 8H26M4 14H26M4 20H26M4 26H26" stroke="#7a5d2c" stroke-width=".8"/></g>
+<g transform="translate(160,110)"><rect x="0" y="0" width="30" height="40" fill="#d9ceb6" stroke="#7a5d2c" stroke-width="1"/><path d="M4 8H26M4 14H26M4 20H26M4 26H26" stroke="#7a5d2c" stroke-width=".8"/></g>
+<rect x="128" y="62" width="44" height="28" fill="#1d150e" stroke="#7a5d2c" stroke-width="2"/><text x="150" y="83" text-anchor="middle" font-family="Marcellus" font-size="18" fill="#b99a55">${c.n}</text>
+<polygon points="-6,116 150,18 306,116 300,124 150,32 0,124" fill="url(#shg)" stroke="#0c0e11" stroke-width="2"/>
+<polygon points="14,128 286,128 298,150 2,150" fill="url(#shg)" stroke="#0c0e11" stroke-width="2"/>
+<rect x="14" y="150" width="272" height="8" fill="#2b1f15"/><rect x="14" y="158" width="272" height="14" fill="url(#shd)"/>
+<rect x="22" y="150" width="9" height="64" fill="#3b2c1f"/><rect x="269" y="150" width="9" height="64" fill="#3b2c1f"/>
+<rect x="10" y="212" width="280" height="8" fill="#2a1e14"/><rect x="112" y="220" width="76" height="7" fill="#3a2c1f"/><rect x="104" y="227" width="92" height="7" fill="#33261a"/>
+<rect x="122" y="158" width="56" height="56" fill="url(#wg)"/>
+<g class="door"><rect x="122" y="158" width="56" height="56" fill="#2a1e14" stroke="#120c07" stroke-width="3"/><path d="M136 158V214M150 158V214M164 158V214" stroke="#1a120b" stroke-width="1.5"/><rect x="122" y="170" width="56" height="4" fill="#15171a"/><rect x="122" y="198" width="56" height="4" fill="#15171a"/><circle cx="168" cy="188" r="3.5" fill="none" stroke="#8a8f96" stroke-width="1.6"/></g>
+<path d="M100 158V168" stroke="#111"/><circle class="lant" cx="100" cy="176" r="30" fill="url(#glow)"/><rect class="lant" x="95" y="168" width="10" height="14" fill="#e0a840" stroke="#15100a"/>
+<g fill="#6a4e35" stroke="#2a1d13"><circle cx="-2" cy="207" r="6"/><circle cx="10" cy="207" r="6"/><circle cx="4" cy="196" r="6"/></g>
+<ellipse class="mist" cx="150" cy="238" rx="190" ry="14" fill="#8fa0b0" opacity=".14" filter="url(#blur)"/>
+`}
+</svg><div class="plaque mt-5"><small>CABIN ${c.n}</small>${c.t}<br><span style="font-size:.72rem;letter-spacing:.08em;color:#9c7a38">${c.sub}</span></div></button>`;
+}).join('');
+
+(()=>{let a='',b='',st='';const H=(x,k)=>30+((x*k)%7)*12;
+ for(let x=-10;x<1010;x+=20){a+=`L${x+10} ${430-H(x,5)}L${x+20} 430`;b+=`L${x+8} ${470-H(x,3)}L${x+16} 470`}
+ for(let i=0;i<60;i++)st+=`<circle cx="${Math.random()*1000}" cy="${Math.random()*300}" r="${Math.random()*1.2+.3}" fill="#cdd6de" opacity="${Math.random()*.5+.15}"/>`;
+ $('#sky').innerHTML=st+'<circle cx="820" cy="95" r="95" fill="url(#moon)"/><circle cx="820" cy="95" r="26" fill="#cfd8e0" opacity=".85"/><path d="M0 600V430'+a+'L1000 600Z" fill="#0b1210"/><path d="M0 600V470'+b+'L1000 600Z" fill="#070c0a"/>'})();
+$$('.cabin').forEach(b=>b.onclick=()=>go(b.dataset.go));
+
+function updateCamp(){
+ const both=visited.has('arenas')&&visited.has('archives');
+ $('#campHint').style.opacity=both?0:1;
+ const w=$('#gatherWrap');
+ w.style.opacity=both?1:0;
+ w.style.pointerEvents=both?'auto':'none';
+}
+$('#gatherBtn').onclick=()=>{flash();go('campfire')};
+
+/* ================= arenas ================= */
+const ICON={Basketball:'<svg viewBox="0 0 100 60" width="90"><rect x="22" y="2" width="56" height="34" fill="none" stroke="#7d8a98" stroke-width="3"/><rect x="38" y="16" width="24" height="16" fill="none" stroke="#9c7a38" stroke-width="2"/><path d="M34 36H66L62 58M42 36L44 58M50 36V58M58 36L56 58" stroke="#d9ceb6" stroke-width="1.5" fill="none"/></svg>',
+Badminton:'<svg viewBox="0 0 100 60" width="90"><g transform="rotate(-35 50 30)"><ellipse cx="38" cy="30" rx="22" ry="15" fill="none" stroke="#7d8a98" stroke-width="3"/><path d="M20 30H56M38 17V43M28 20L48 40M48 20L28 40" stroke="#d9ceb6" stroke-width=".8" opacity=".6"/><path d="M60 30H92" stroke="#9c7a38" stroke-width="4"/></g></svg>'};
+
+/* ===== NBA 2K style scouting data (arena cabin only) ===== */
+const SCOUT={
+Basketball:{arch:'2-Way Slashing Playmaker',ovr:97,attrs:[
+['Driving Layup / Finishing',99,'Elite body control in the air; uses his 182 cm height, which he got from his crazy genes, to slash through heavy defense effortlessly'],
+['Speed With Ball / Acceleration',95,'Lightning-fast first step that leaves perimeter defenders completely frozen'],
+['Perimeter Defense / Lateral Quickness',93,'Lockdown defender; forces constant turnovers and controls the airspace'],
+['Clutch Gene / Stamina',99,'Maxed-out tank; performance increases exponentially in late-game situations']],
+badges:[['Ankle Breaker','⚡'],['Clamps','✋'],['Unpluckable','🔒'],['Interceptor','🛡']]},
+Badminton:{arch:'Court-Governing Shot Creator',ovr:98,attrs:[
+['Smash Velocity / Power',96,'Triggers lightning-fast pace; lethal cross-court drops with devastating acceleration'],
+['Net Play / Reflexes',95,'Sub-second reaction time; converts defensive clears into instant offensive strikes'],
+['Court Coverage / Agility',97,'Flawless footwork; practically teleports across the baseline to retrieve impossible drops'],
+['Mental Focus / IQ',94,"Reads the opponent's spatial positioning instantly; elite unforced-error management"],
+['Unbreakable Willpower (Discipline)',99,'Passive trait; completely immune to physical fatigue or drop-off across extended sets']],
+badges:[['Fast Twitch','⚡'],["Smash 'em",'💥'],['Pogo Stick','⬆']]}
+};
+const K2BADGE={
+Basketball:`<svg viewBox="0 0 100 110" width="92" height="101" aria-label="Ruby badge"><defs><linearGradient id="rb1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff8fa3"/><stop offset=".45" stop-color="#e0112b"/><stop offset="1" stop-color="#4a0410"/></linearGradient><linearGradient id="rb2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+<polygon points="50,3 94,28 94,82 50,107 6,82 6,28" fill="url(#rb1)" stroke="#ffd0d8" stroke-width="2.5"/>
+<polygon points="50,3 94,28 50,50 6,28" fill="url(#rb2)"/><polygon points="50,50 94,28 94,82 50,107" fill="#00000030"/>
+<g transform="translate(50 55)"><circle r="24" fill="#f97316" stroke="#7c2d12" stroke-width="2.5"/><g stroke="#431407" stroke-width="2.2" fill="none"><path d="M-24 0H24M0-24V24"/><path d="M-17-17C-7-8-7 8-17 17M17-17C7-8 7 8 17 17"/></g></g></svg>`,
+Badminton:`<svg viewBox="0 0 100 110" width="92" height="101" aria-label="Diamond badge"><defs><linearGradient id="db1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#67e8f9"/><stop offset="1" stop-color="#0e7490"/></linearGradient><linearGradient id="db2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".8"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+<polygon points="50,3 94,28 94,82 50,107 6,82 6,28" fill="url(#db1)" stroke="#ecfeff" stroke-width="2.5"/>
+<polygon points="50,3 94,28 50,50 6,28" fill="url(#db2)"/><polygon points="50,50 94,28 94,82 50,107" fill="#0c4a6e30"/><path d="M6 28L50 50L94 28M50 50V107" stroke="#fff" stroke-opacity=".5" fill="none"/>
+<g transform="translate(50 56) rotate(-40)"><path d="M-8-26L8-26L16 6L-16 6Z" fill="#fff" stroke="#0c4a6e" stroke-width="2"/><path d="M-4-26L-6 6M0-26V6M4-26L6 6M-12-10H12" stroke="#0c4a6e" stroke-width="1.2" fill="none"/><path d="M-16 6Q0 12 16 6L12 20Q0 25 -12 20Z" fill="#0c4a6e"/><circle cy="24" r="6" fill="#f8fafc" stroke="#0c4a6e" stroke-width="2"/></g></svg>`};
+function k2col(v){return v>=99?['#f0abfc','#c026d3']:v>=95?['#c4b5fd','#7c3aed']:['#93c5fd','#2563eb']}
+function k2card(k){const d=SCOUT[k];return `<div class="k2"><div class="k2-top">${K2BADGE[k]}<div class="k2-id"><div class="k2-tag">SCOUTING REPORT</div><div class="k2-arch">${d.arch}</div></div><div class="k2-ovr"><span class="k2-ovrn">${d.ovr}</span><span class="k2-ovrl">OVR</span></div></div>
+<div class="k2-list">${d.attrs.map(a=>{const c=k2col(a[1]);return `<div class="k2-row" style="--c1:${c[0]};--c2:${c[1]}"><div class="k2-val">${a[1]}</div><div><div class="k2-name">${a[0]}</div><div class="k2-bar"><i data-k2="${a[1]}"></i></div></div><div class="k2-desc">${a[2]}</div></div>`}).join('')}</div>
+<div class="k2-badges"><h4>HALL OF FAME BADGES</h4><div class="k2-bl">${d.badges.map(b=>`<span class="k2-b"><em>${b[1]}</em>${b[0]}</span>`).join('')}</div></div></div>`}
+$('#arenaGrid').innerHTML=Object.keys(STATS).map(k=>`<article class="sheet p-6 rv" style="transition-delay:${k=='Basketball'?.2:.5}s">
+<div class="flex items-center gap-4 border-b border-slate-600/40 pb-4">${ICON[k]}<div><h3 class="cz text-2xl font-bold">${k}</h3><p style="color:#8a98a8">Player card</p></div></div>
+${k2card(k)}</article>`).join('');
+function runStats(){
+ $$('#arenaGrid b').forEach(e=>{
+  const n=+e.dataset.n,d=+e.dataset.d,u=e.dataset.u,t0=performance.now();
+  (function f(t){const p=Math.min((t-t0)/1800,1),v=n*(1-Math.pow(1-p,3));e.textContent=v.toFixed(d)+u;if(p<1)requestAnimationFrame(f)})(t0);
+ });
+ setTimeout(()=>{$$('.meter i').forEach(m=>m.style.width=m.dataset.w+'%');$$('.yr span').forEach(s=>s.style.height=s.dataset.h+'px')},50);
+}
+
+/* animate 2K attribute bars when the arena cabin is on screen */
+(function(){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.style.width=e.target.dataset.k2+'%';io.unobserve(e.target)}}),{threshold:.3});
+document.querySelectorAll('#arenaGrid [data-k2]').forEach(b=>io.observe(b))})();
+
+/* ==========================================================
+   SHARED CAMPFIRE STAGE — eleven boys, fire, Delphi, Chiron
+   ========================================================== */
+const ANGLES=[120,150,180,210,240,270,300,330,360,390,420];
+const SKIN=['#d8b48a','#e0c0a0','#c9a07a','#e8c8a8','#b98d63'];
+const ROBE=['#3a4a5c','#5a3a2a','#2f4a35','#4a2a3a','#2a3a4a','#5a4a2a','#3a2a4a','#4a3a2a','#2a4a4a','#5a2a2a','#3a3a5a'];
+const HAIRC=['#2a1d10','#8a5a2a','#1a120b','#5a3a1a','#c9a85b','#3a2a1a','#6a4a2a','#1f1a14','#7a4a22','#241a12','#4a3a2a'];
+
+function stagePositions(){
+ return ANGLES.map((deg,i)=>{
+  const r=deg*Math.PI/180, sin=Math.sin(r), y=53+24*sin;
+  return {i, x:50+41*Math.cos(r), y, w:14+(sin+1)*2.4, z:Math.round(y*2)};
+ });
+}
+
+function humanSVG(i){
+ const skin=SKIN[i%SKIN.length], robe=ROBE[i%ROBE.length], hair=HAIRC[i%HAIRC.length];
+ const st=i%5;
+ let hp='';
+ /* all short / masculine styles */
+ if(st===0) hp=`<path d="M22.5 26 Q22 12 35 11 Q48 12 47.5 26 Q43 17 35 17 Q27 17 22.5 26 Z" fill="${hair}"/>`;
+ if(st===1) hp=`<path d="M22 26 Q21 12 35 11 Q49 12 48 26 L46 32 Q44 22 43 20 Q40 16 35 16 Q30 16 27 20 Q26 22 24 32 Z" fill="${hair}"/>`;
+ if(st===2) hp=`<path d="M22.5 25 Q22.5 12 35 11 Q47.5 12 47.5 25 Q45 18 42 18 Q40 15 37 16 Q35 14 33 16 Q30 15 28 18 Q25 18 22.5 25 Z" fill="${hair}"/>`;
+ if(st===3) hp=`<path d="M22 26 Q22 11 35 10 Q48 11 48 26 Q46 18 42 19 Q40 15 37 16 Q34 13 31 16 Q27 15 26 19 Q23 18 22 26 Z" fill="${hair}"/><path d="M30 13 Q33 9 36 12 Q39 9 41 13" stroke="${hair}" stroke-width="2.4" fill="none" stroke-linecap="round"/>`;
+ if(st===4) hp=`<path d="M23 24 Q23 12 35 11 Q47 12 47 24 Q43 17 35 17 Q27 17 23 24 Z" fill="${hair}"/><rect x="28" y="17" width="14" height="2.5" fill="${hair}" opacity=".45" rx="1"/>`;
+ return `<svg viewBox="0 0 70 112" xmlns="http://www.w3.org/2000/svg">
+  <ellipse cx="35" cy="108" rx="17" ry="4.5" fill="#000" opacity=".35"/>
+  <rect x="27" y="80" width="7" height="25" rx="3" fill="#241a12"/>
+  <rect x="36" y="80" width="7" height="25" rx="3" fill="#241a12"/>
+  <rect x="24" y="102" width="12" height="7" rx="3.5" fill="#120c08"/>
+  <rect x="34" y="102" width="12" height="7" rx="3.5" fill="#120c08"/>
+  <path d="M25 50 Q16 58 14 73" stroke="${robe}" stroke-width="8" stroke-linecap="round" fill="none"/>
+  <path d="M45 50 Q54 58 56 73" stroke="${robe}" stroke-width="8" stroke-linecap="round" fill="none"/>
+  <circle cx="14" cy="75" r="3.8" fill="${skin}"/>
+  <circle cx="56" cy="75" r="3.8" fill="${skin}"/>
+  <path d="M26 45 Q24 41 30 39 L40 39 Q46 41 44 45 L48 84 Q35 88 22 84 Z" fill="${robe}" stroke="#0a0d12" stroke-width="1.2"/>
+  <rect x="22" y="70" width="26" height="4" fill="#c9a85b" opacity=".7"/>
+  <rect x="31" y="32" width="8" height="9" rx="2" fill="${skin}"/>
+  <circle cx="35" cy="25" r="12.5" fill="${skin}"/>
+  ${hp}
+  <circle cx="30.5" cy="25" r="1.7" fill="#241a12"/>
+  <circle cx="39.5" cy="25" r="1.7" fill="#241a12"/>
+  <path d="M27.5 21.5 Q30.5 20.2 33 21.6" stroke="#241a12" stroke-width="1" fill="none" opacity=".6" stroke-linecap="round"/>
+  <path d="M37 21.6 Q39.5 20.2 42.5 21.5" stroke="#241a12" stroke-width="1" fill="none" opacity=".6" stroke-linecap="round"/>
+  <path d="M31 30.5 Q35 33.5 39 30.5" stroke="#8a4a32" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+ </svg>`;
+}
+
+function delphiSVG(){
+ return `<svg viewBox="0 0 110 180" xmlns="http://www.w3.org/2000/svg">
+  <ellipse cx="55" cy="174" rx="30" ry="6" fill="#000" opacity=".4"/>
+  <ellipse cx="55" cy="122" rx="52" ry="40" fill="url(#goldGlow)" opacity=".5"/>
+  <path d="M55 20 Q30 32 26 72 L16 168 Q55 179 94 168 L84 72 Q80 32 55 20Z" fill="#221a36" stroke="#0a0d12" stroke-width="1.6"/>
+  <path d="M55 26 Q36 36 36 64 Q55 78 74 64 Q74 36 55 26Z" fill="#07060c"/>
+  <circle cx="47" cy="52" r="2.1" fill="#f0d68a"/>
+  <circle cx="63" cy="52" r="2.1" fill="#f0d68a"/>
+  <path d="M34 86 Q20 106 34 122" stroke="#221a36" stroke-width="13" fill="none" stroke-linecap="round"/>
+  <path d="M76 86 Q90 106 76 122" stroke="#221a36" stroke-width="13" fill="none" stroke-linecap="round"/>
+  <path d="M26 112 Q55 140 84 112 Q80 132 55 136 Q30 132 26 112Z" fill="url(#goldGrad)" stroke="#8f6d2c" stroke-width="1.4"/>
+  <ellipse cx="55" cy="112" rx="29" ry="7.5" fill="#f0d68a" stroke="#8f6d2c" stroke-width="1.2"/>
+  <ellipse cx="55" cy="112" rx="20" ry="4.5" fill="#fff8dc" opacity=".55"/>
+ </svg>`;
+}
+
+function chironSVG(){
+ return `<svg viewBox="0 0 200 210" xmlns="http://www.w3.org/2000/svg">
+  <ellipse cx="100" cy="200" rx="66" ry="8" fill="#000" opacity=".4"/>
+  <path d="M36 140 Q16 148 22 172" stroke="#3b2a1c" stroke-width="8" fill="none" stroke-linecap="round"/>
+  <path d="M54 158 L46 196 L57 199 L64 162 Z" fill="#4a3520" stroke="#1a120b" stroke-width="1.4"/>
+  <path d="M76 162 L70 198 L81 201 L86 165 Z" fill="#5a4128" stroke="#1a120b" stroke-width="1.4"/>
+  <ellipse cx="98" cy="132" rx="62" ry="34" fill="#5a4128" stroke="#1a120b" stroke-width="2"/>
+  <path d="M126 158 L122 198 L133 201 L139 160 Z" fill="#5a4128" stroke="#1a120b" stroke-width="1.4"/>
+  <path d="M148 152 L146 196 L157 199 L161 154 Z" fill="#4a3520" stroke="#1a120b" stroke-width="1.4"/>
+  <path d="M112 106 Q106 64 120 44 L156 46 Q168 76 162 110 Z" fill="#2f4a35" stroke="#1a120b" stroke-width="1.6"/>
+  <rect x="116" y="98" width="44" height="6" fill="#c9a85b" opacity=".8" transform="rotate(3 138 101)"/>
+  <path d="M158 60 Q178 74 180 96" stroke="#d8b48a" stroke-width="10" fill="none" stroke-linecap="round"/>
+  <circle cx="181" cy="99" r="5.5" fill="#d8b48a"/>
+  <path d="M118 62 Q100 76 98 92" stroke="#d8b48a" stroke-width="10" fill="none" stroke-linecap="round"/>
+  <circle cx="97" cy="95" r="5.5" fill="#d8b48a"/>
+  <path d="M186 22 L176 198" stroke="#6a4e35" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="188" cy="16" r="8" fill="url(#goldGrad)" stroke="#8f6d2c" stroke-width="1.4"/>
+  <rect x="128" y="38" width="13" height="12" rx="3" fill="#d8b48a"/>
+  <circle cx="134" cy="27" r="16" fill="#d8b48a"/>
+  <path d="M118 24 Q118 6 134 6 Q150 6 150 24 Q143 13 134 13 Q125 13 118 24 Z" fill="#d8d2c4"/>
+  <path d="M120 32 Q122 54 134 57 Q146 54 148 32 Q142 44 134 44 Q126 44 120 32 Z" fill="#d8d2c4"/>
+  <circle cx="128" cy="26" r="1.8" fill="#1a120b"/>
+  <circle cx="140" cy="26" r="1.8" fill="#1a120b"/>
+  <path d="M120 16 Q134 8 148 16" stroke="#c9a85b" stroke-width="2" fill="none"/>
+ </svg>`;
+}
+
+function fireSVG(){
+ let sparks='';
+ for(let k=0;k<12;k++){
+  const x=(78+Math.random()*44).toFixed(0), y=(110+Math.random()*40).toFixed(0);
+  const dur=(1.3+Math.random()*1.9).toFixed(2), r=(Math.random()*1.6+.7).toFixed(1);
+  sparks+=`<circle cx="${x}" cy="${y}" r="${r}" fill="#ffd27a" opacity=".9"><animate attributeName="cy" values="${y};${(y-80).toFixed(0)}" dur="${dur}s" repeatCount="indefinite"/><animate attributeName="opacity" values=".9;0" dur="${dur}s" repeatCount="indefinite"/></circle>`;
+ }
+ return `<svg viewBox="0 0 200 170" xmlns="http://www.w3.org/2000/svg">
+  <ellipse cx="100" cy="152" rx="72" ry="12" fill="#000" opacity=".35"/>
+  <ellipse cx="100" cy="120" rx="100" ry="54" fill="url(#fireGlow)"/>
+  <g class="flames">
+   <path d="M100 18 Q64 92 74 132 Q82 158 100 164 Q118 158 126 132 Q136 92 100 18Z" fill="#ff4500" opacity=".55"/>
+   <path d="M100 48 Q76 100 82 134 Q88 158 100 162 Q112 158 118 134 Q124 100 100 48Z" fill="#ff8c00" opacity=".85"/>
+   <path d="M100 82 Q90 112 92 138 Q95 154 100 158 Q105 154 108 138 Q110 112 100 82Z" fill="#ffd700"/>
+   <path d="M100 112 Q96 128 97 142 Q99 152 100 154 Q101 152 103 142 Q104 128 100 112Z" fill="#fff8dc"/>
+  </g>
+  <g>
+   <rect x="42" y="142" width="116" height="15" rx="7" fill="#4c3827" stroke="#241911" stroke-width="2" transform="rotate(-6 100 149)"/>
+   <rect x="48" y="148" width="104" height="12" rx="6" fill="#6e5238" stroke="#241911" stroke-width="1.5" transform="rotate(5 100 154)"/>
+  </g>
+  ${sparks}
+ </svg>`;
+}
+
+function badgeSVG(){
+ return `<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" fill="#0a0d12" stroke="#c9a85b" stroke-width="1.6"/><path d="M23 7 L12 22 H19 L16 33 L28 17 H21 Z" fill="url(#goldGrad)" stroke="#2f2210" stroke-width="1"/></svg>`;
+}
+
+function buildStage(stage,{quest=false}={}){
+ const FILL=['#4a4f57','#5b6068','#3d4249'];
+ const stones=Array.from({length:14},(_,k)=>{
+  const a=k/14*Math.PI*2, sx=50+12*Math.cos(a), sy=58.5+4.4*Math.sin(a);
+  return {front:Math.sin(a)>0, svg:`<ellipse cx="${sx.toFixed(1)}" cy="${sy.toFixed(1)}" rx="${(1.9+(k%3)*.35).toFixed(2)}" ry="${(1.25+(k%2)*.25).toFixed(2)}" fill="${FILL[k%3]}" stroke="#15181c" stroke-width=".35" transform="rotate(${(k*23)%40-20} ${sx.toFixed(1)} ${sy.toFixed(1)})"/>`};
+ });
+ const ring=front=>`<svg class="ring" viewBox="0 0 100 100" preserveAspectRatio="none" style="z-index:${front?101:1}">${stones.filter(o=>o.front===front).map(o=>o.svg).join('')}</svg>`;
+ const ff=Array.from({length:16},()=>`<i class="ff" style="left:${(8+Math.random()*84).toFixed(0)}%;top:${(25+Math.random()*60).toFixed(0)}%;--x:${(Math.random()*40-20).toFixed(0)}px;--y:${(-20-Math.random()*40).toFixed(0)}px;--d:${(5+Math.random()*6).toFixed(1)}s;animation-delay:-${(Math.random()*8).toFixed(1)}s"></i>`).join('');
+ stage.innerHTML=`
+  <div class="glow-floor"></div>
+  <div class="ground"></div>
+  ${ring(false)}
+  <div class="fire" style="z-index:100">${fireSVG()}</div>
+  ${ring(true)}
+  <div class="fig delphi" style="left:50%;top:86%;width:16%;z-index:95">${delphiSVG()}</div>
+  <div class="fig chiron" style="left:50%;top:92%;width:27%;z-index:95">${chironSVG()}</div>
+  ${stagePositions().map(f=>`
+   <div class="fig friend${quest?' clickable':''}" data-i="${f.i}" data-name="${MSGS[f.i][0]}" role="button" aria-label="${MSGS[f.i][0]}"
+     style="left:${f.x}%;top:${f.y}%;width:${f.w}%;z-index:${f.z}">
+    ${humanSVG(f.i)}
+    ${quest?'<svg class="hint" viewBox="0 0 60 100" aria-hidden="true"><use href="#bolt"/></svg>':''}
+    <div class="bolt-badge">${badgeSVG()}</div>
+   </div>`).join('')}
+  ${ff}`;
+}
+
+/* ================= audio ================= */
+let audioCtx=null, murmurGain=null, muted=false;
+function startMurmur(){
+ try{
+  if(!audioCtx) audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+  if(murmurGain) return;
+  const len=audioCtx.sampleRate*2;
+  const buf=audioCtx.createBuffer(1,len,audioCtx.sampleRate);
+  const d=buf.getChannelData(0);
+  for(let i=0;i<len;i++) d[i]=Math.random()*2-1;
+  const src=audioCtx.createBufferSource(); src.buffer=buf; src.loop=true;
+  const bp=audioCtx.createBiquadFilter(); bp.type='bandpass'; bp.frequency.value=380; bp.Q.value=.7;
+  const lp=audioCtx.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=1200;
+  const g=audioCtx.createGain(); g.gain.value=0;
+  src.connect(bp); bp.connect(lp); lp.connect(g); g.connect(audioCtx.destination);
+  src.start();
+  g.gain.setTargetAtTime(.04,audioCtx.currentTime,1.8);
+  murmurGain=g;
+ }catch(e){}
+}
+function swellHush(){
+ if(!murmurGain||!audioCtx) return;
+ murmurGain.gain.setTargetAtTime(.1,audioCtx.currentTime,.35);
+ setTimeout(()=>{ if(murmurGain) murmurGain.gain.setTargetAtTime(.028,audioCtx.currentTime,1.4); },2600);
+}
+function setMuted(m){
+ muted=m;
+ if(murmurGain&&audioCtx) murmurGain.gain.setTargetAtTime(m?0:.04,audioCtx.currentTime,.2);
+ $('#mute').style.opacity=m?.45:1;
+}
+$('#mute').onclick=()=>setMuted(!muted);
+
+/* ================= campfire · prophecy ================= */
+let cfStarted=false;
+function runCampfire(){
+ if(cfStarted) return;
+ cfStarted=true;
+ const stage=$('#stageCF');
+ buildStage(stage);
+ startMurmur();
+ startWhispers($('#whisperLayer'),1500);
+ const delphi=stage.querySelector('.delphi');
+ setTimeout(()=>{delphi.classList.add('in');flash();},1000);
+
+ $('#prophecyLines').innerHTML=PROPHECY.map(l=>`<p class="prophecy-line">${l}</p>`).join('');
+ const lines=$$('#prophecyLines .prophecy-line');
+
+ setTimeout(()=>{
+  $('#prophecyOverlay').classList.add('on');
+  lines.forEach((l,i)=>setTimeout(()=>l.classList.add('show'),450+i*560));
+  setTimeout(()=>$('#scrollCta').classList.add('show'),450+lines.length*560+800);
+ },2400);
+}
+
+$('#continueProphecy').onclick=()=>{
+ $('#prophecyOverlay').classList.remove('on');
+ hushStorm();
+ swellHush();
+ const stage=$('#stageCF');
+ stage.querySelector('.delphi').classList.remove('in');
+ setTimeout(()=>{stage.querySelector('.chiron').classList.add('in');flash();},1100);
+ setTimeout(()=>{
+  $('#campfire').classList.add('phase-chiron');
+  const panel=$('#chironPanel');
+  panel.classList.add('on');
+  $('#chironSpeech').textContent=CHIRON_QUEST;
+  setTimeout(()=>$('#chironSpeech').classList.add('show'),250);
+ },1600);
+};
+
+$('#beginQuest').onclick=()=>{flash();go('quest')};
+
+function startWhispers(layer,interval){
+ const phrases=['Did you hear that?','The bolts are hidden…','Eleven of them…','Delphi speaks…','Shh…','The sky rumbles…','Son of Zeus…','Chiron approaches…','Gather closely…','The prophecy…','Listen…','Bolts of thunder…','Friends hold the storm…','Hush now…'];
+ (function spawn(){
+  const el=document.createElement('div');
+  el.className='whisper';
+  el.textContent=phrases[Math.floor(Math.random()*phrases.length)];
+  el.style.left=(8+Math.random()*80)+'%';
+  el.style.top=(25+Math.random()*55)+'%';
+  layer.appendChild(el);
+  setTimeout(()=>el.remove(),3800);
+  setTimeout(spawn,interval);
+ })();
+}
+function hushStorm(){
+ const layer=$('#whisperLayer');
+ const words=['SHH','HUSH','LISTEN','PSST','QUIET'];
+ for(let k=0;k<16;k++){
+  setTimeout(()=>{
+   const el=document.createElement('div');
+   if(Math.random()<.5){
+    el.className='hush';
+    el.textContent=words[Math.floor(Math.random()*words.length)];
+   } else {
+    el.className='whisper';
+    el.textContent=['did you hear…','eleven bolts…','the son of the sky…','the oracle…','hush now…','thunder rolls…'][Math.floor(Math.random()*6)];
+    el.style.fontSize='1rem';
+   }
+   el.style.left=(5+Math.random()*88)+'%';
+   el.style.top=(20+Math.random()*60)+'%';
+   layer.appendChild(el);
+   setTimeout(()=>el.remove(),3800);
+  }, k*140);
+ }
+}
+
+/* ================= quest ================= */
+let qStarted=false, questDone=false;
+const collected=new Set();
+
+function runQuest(){
+ if(!qStarted){
+  qStarted=true;
+  buildStage($('#stageQ'),{quest:true});
+  $('#boltCounter').innerHTML=R.map((r,i)=>`<svg viewBox="0 0 60 100" width="15" height="24" class="cnt" data-i="${i}"><use href="#bolt"/></svg>`).join('');
+ }
+ $$('#stageQ .friend.clickable').forEach(el=>{
+  const i=+el.dataset.i;
+  if(collected.has(i)) el.classList.add('got');
+  el.onclick=()=>claimBolt(el,i);
+ });
+ updateCounter();
+}
+function updateCounter(){
+ $$('#boltCounter .cnt').forEach((c,i)=>c.classList.toggle('lit',collected.has(i)));
+ $('#boltNum').textContent=collected.size+' / 11';
+}
+function claimBolt(el,i){
+ if(questDone||collected.has(i)) return;
+ collected.add(i);
+ el.classList.add('got');
+ updateCounter();
+ flash();
+ $('#mh').textContent='Bolt '+R[i];
+ $('#mt').textContent=MSGS[i][1];
+ $('#mf').textContent='— '+MSGS[i][0];
+ const p=$('.paper');p.style.animation='none';void p.offsetWidth;p.style.animation='';
+ $('#modal').classList.add('open');
+}
+function closeModal(){
+ $('#modal').classList.remove('open');
+ if(collected.size>=11&&!questDone){questDone=true;setTimeout(victory,700);}
+}
+$('#x').onclick=closeModal;
+$('#returnCamp').onclick=()=>{$('#finalOverlay').classList.remove('on');go('camp')};
+$('#modal').onclick=e=>{if(e.target.id==='modal')closeModal()};
+addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+
+function victory(){
+ const stage=$('#stageQ');
+ $('#quest').classList.add('phase-win');
+ stage.querySelector('.chiron').classList.add('in');
+ flash();
+ setTimeout(()=>{
+  $('#chironToastText').textContent='"Well done, hero. Well done. Eleven bolts, eleven friends — the sky is yours."';
+  $('#chironToast').classList.add('on');
+  swellHush();
+ },1000);
+ setTimeout(()=>{$('#finalOverlay').classList.add('on');flash();},3400);
+}
+
+/* ================= rain ================= */
+(()=>{const c=$('#rain'),x=c.getContext('2d');let w,h;const z=()=>{w=c.width=innerWidth;h=c.height=innerHeight};z();addEventListener('resize',z);
+ const D=Array.from({length:130},()=>({x:Math.random()*w,y:Math.random()*h,l:10+Math.random()*16,v:12+Math.random()*10}));
+ (function t(){x.clearRect(0,0,w,h);x.strokeStyle='rgba(150,172,196,.22)';x.lineWidth=1;x.beginPath();
+  D.forEach(d=>{x.moveTo(d.x,d.y);x.lineTo(d.x-2,d.y+d.l);d.y+=d.v;if(d.y>h){d.y=-20;d.x=Math.random()*w}});x.stroke();requestAnimationFrame(t)})();
+ (function strike(){setTimeout(()=>{flash();strike()},7000+Math.random()*9000)})();
+})();
+</script>
+</body>
+</html>

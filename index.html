@@ -299,6 +299,21 @@ h1,h2,h3,.cz,.line,.demi,.btn,.plaque,.stat b,.book,.title{font-weight:400!impor
 #quest.phase-win .q-hint{display:none}
 #quest.phase-win .fire-stage{width:min(80vw,380px,34svh)}
 @media(max-width:600px){#quest.phase-win .fire-stage{width:min(72vw,28svh)}}
+
+/* ===== scroll-size fixes + no stray boxes ===== */
+html{-webkit-tap-highlight-color:transparent}
+#stageCF,#stageQ,#stageCF *,#stageQ *{outline:none!important;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
+#stageCF ::selection,#stageQ ::selection{background:transparent}
+.paper{max-height:calc(100svh - 7rem)}
+.msg-scroll{transition:max-width .4s ease}
+#modal.m-md .msg-scroll{max-width:38rem}
+#modal.m-lg .msg-scroll{max-width:52rem}
+#modal.m-md #mt{font-size:1.1rem;line-height:1.65}
+#modal.m-lg #mt{font-size:1.02rem;line-height:1.6}
+#modal.m-lg .msg-bolt{width:22px;height:38px;margin-bottom:0}
+#modal.m-lg .msg-rule{margin:.5rem auto .8rem}
+#modal.m-md .paper,#modal.m-lg .paper{padding:1.4rem 2.4rem}
+@media(max-width:600px){#modal .paper,#modal.m-md .paper,#modal.m-lg .paper{padding:1.1rem 1.1rem}#modal.m-lg #mt{font-size:.9rem;line-height:1.45}#modal.m-lg .msg-bolt{display:none}#modal.m-lg .msg-rule{margin:.4rem auto .6rem}#archives .v-p{font-size:.92rem;line-height:1.5}#archives .v-parch{padding-left:1.1rem;padding-right:1.1rem}#archives .v-h{font-size:.92rem}}
 </style>
 </head>
 <body>
@@ -437,7 +452,7 @@ h1,h2,h3,.cz,.line,.demi,.btn,.plaque,.stat b,.book,.title{font-weight:400!impor
     </header>
 
     <!-- scroll cases -->
-    <div class="relative z-10 mx-auto mt-10 flex max-w-3xl flex-col gap-6">
+    <div class="relative z-10 mx-auto mt-10 flex max-w-4xl flex-col gap-6">
 
    <!-- ============ SCROLL I ============ -->
    <div class="rv" style="transition-delay:0.2s">
@@ -457,28 +472,32 @@ h1,h2,h3,.cz,.line,.demi,.btn,.plaque,.stat b,.book,.title{font-weight:400!impor
       </span>
       <span class="relative z-10"><svg class="v-chev h-6 w-6 flex-none transition-transform duration-500" viewBox="0 0 24 24" fill="none" stroke="#f5d77a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
      </label>
-     <div class="origin-top max-h-0 scale-y-95 overflow-hidden opacity-0 transition-all duration-700 ease-in-out peer-checked:max-h-[400px] peer-checked:scale-y-100 peer-checked:opacity-100">
-      <div class="mx-3 flex max-h-[400px] flex-col sm:mx-10">
+     <div class="grid origin-top grid-rows-[0fr] scale-y-95 opacity-0 transition-[grid-template-rows,opacity,transform] duration-700 ease-in-out peer-checked:grid-rows-[1fr] peer-checked:scale-y-100 peer-checked:opacity-100">
+      <div class="min-h-0 overflow-hidden">
+      <div class="mx-3 flex flex-col pb-3 sm:mx-10">
        <span class="v-wood relative z-10 block h-5 flex-none rounded-full"><i class="v-knob absolute -left-2 -top-1 h-7 w-4 rounded-md"></i><i class="v-knob absolute -right-2 -top-1 h-7 w-4 rounded-md"></i></span>
-       <div class="v-parch v-scrollbar min-h-0 flex-1 overflow-y-auto px-6 py-6 sm:px-12">
+       <div class="v-parch px-6 py-6 sm:px-12">
         <p class="v-p v-drop mb-6">Some heroes are measured by prophecies. This one is measured by who stands behind him. Where his friends go, he goes; when the storm turns, he is the last to leave the line. These are the stories he returns to, and each one, underneath the monsters and the gods, is about the people you refuse to abandon.</p>
-        <h4 class="v-h">I · Percy Jackson &amp; the Olympians</h4>
+        <div class="grid gap-x-10 sm:grid-cols-2">
+<div class=""><h4 class="v-h">I · Percy Jackson &amp; the Olympians</h4>
         <p class="v-p">A restless boy discovers that the gods of Olympus are alive, still quarrelling, and that he is one of their children. Sea-green courage, sharp sarcasm and a friendship that holds up under the whole sky.</p>
-        <p class="mb-5 mt-2 flex flex-wrap gap-1.5"><span class="v-chip">The Lightning Thief</span><span class="v-chip">The Sea of Monsters</span><span class="v-chip">The Titan's Curse</span><span class="v-chip">The Battle of the Labyrinth</span><span class="v-chip">The Last Olympian</span><span class="v-chip">The Chalice of the Gods</span></p>
-        <h4 class="v-h">II · The Kane Chronicles</h4>
+        <p class="mb-5 mt-2 flex flex-wrap gap-1.5"><span class="v-chip">The Lightning Thief</span><span class="v-chip">The Sea of Monsters</span><span class="v-chip">The Titan's Curse</span><span class="v-chip">The Battle of the Labyrinth</span><span class="v-chip">The Last Olympian</span><span class="v-chip">The Chalice of the Gods</span></p></div>
+<div class=""><h4 class="v-h">II · The Kane Chronicles</h4>
         <p class="v-p">Two siblings, one disastrous night at a museum, and the old magic of Egypt waking up. The gods of the Nile need young hands, and a family learns to be brave together.</p>
-        <p class="mb-5 mt-2 flex flex-wrap gap-1.5"><span class="v-chip">The Red Pyramid</span><span class="v-chip">The Throne of Fire</span><span class="v-chip">The Serpent's Shadow</span></p>
-        <h4 class="v-h">III · Magnus Chase &amp; the Gods of Asgard</h4>
+        <p class="mb-5 mt-2 flex flex-wrap gap-1.5"><span class="v-chip">The Red Pyramid</span><span class="v-chip">The Throne of Fire</span><span class="v-chip">The Serpent's Shadow</span></p></div>
+<div class=""><h4 class="v-h">III · Magnus Chase &amp; the Gods of Asgard</h4>
         <p class="v-p">A teenager living on the streets of Boston ends up in the halls of Valhalla. Norse gods, a runaway hammer and an unlikely crew who turn out to be family.</p>
-        <p class="mb-5 mt-2 flex flex-wrap gap-1.5"><span class="v-chip">The Sword of Summer</span><span class="v-chip">The Hammer of Thor</span><span class="v-chip">The Ship of the Dead</span></p>
-        <h4 class="v-h">IV · The Heroes of Olympus</h4>
+        <p class="mb-5 mt-2 flex flex-wrap gap-1.5"><span class="v-chip">The Sword of Summer</span><span class="v-chip">The Hammer of Thor</span><span class="v-chip">The Ship of the Dead</span></p></div>
+<div class=""><h4 class="v-h">IV · The Heroes of Olympus</h4>
         <p class="v-p">Greek and Roman demigods have never trusted each other, and a prophecy says they must. Seven heroes, one flying warship and a long road to the heart of the earth.</p>
-        <p class="mb-5 mt-2 flex flex-wrap gap-1.5"><span class="v-chip">The Lost Hero</span><span class="v-chip">The Son of Neptune</span><span class="v-chip">The Mark of Athena</span><span class="v-chip">The House of Hades</span><span class="v-chip">The Blood of Olympus</span></p>
-        <h4 class="v-h">V · The Trials of Apollo</h4>
+        <p class="mb-5 mt-2 flex flex-wrap gap-1.5"><span class="v-chip">The Lost Hero</span><span class="v-chip">The Son of Neptune</span><span class="v-chip">The Mark of Athena</span><span class="v-chip">The House of Hades</span><span class="v-chip">The Blood of Olympus</span></p></div>
+<div class="sm:col-span-2"><h4 class="v-h">V · The Trials of Apollo</h4>
         <p class="v-p">A god falls to earth as a mortal teenager and has to learn what everyone else already knew: courage is easier when you are not alone.</p>
-        <p class="mb-5 mt-2 flex flex-wrap gap-1.5"><span class="v-chip">The Hidden Oracle</span><span class="v-chip">The Dark Prophecy</span><span class="v-chip">The Burning Maze</span><span class="v-chip">The Tyrant's Tomb</span><span class="v-chip">The Tower of Nero</span></p>
+        <p class="mb-5 mt-2 flex flex-wrap gap-1.5"><span class="v-chip">The Hidden Oracle</span><span class="v-chip">The Dark Prophecy</span><span class="v-chip">The Burning Maze</span><span class="v-chip">The Tyrant's Tomb</span><span class="v-chip">The Tower of Nero</span></p></div>
+</div>
        </div>
        <span class="v-wood relative z-10 block h-5 flex-none rounded-full"><i class="v-knob absolute -left-2 -top-1 h-7 w-4 rounded-md"></i><i class="v-knob absolute -right-2 -top-1 h-7 w-4 rounded-md"></i></span>
+      </div>
       </div>
      </div>
     </div>
@@ -502,10 +521,11 @@ h1,h2,h3,.cz,.line,.demi,.btn,.plaque,.stat b,.book,.title{font-weight:400!impor
       </span>
       <span class="relative z-10"><svg class="v-chev h-6 w-6 flex-none transition-transform duration-500" viewBox="0 0 24 24" fill="none" stroke="#f5d77a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
      </label>
-     <div class="origin-top max-h-0 scale-y-95 overflow-hidden opacity-0 transition-all duration-700 ease-in-out peer-checked:max-h-[400px] peer-checked:scale-y-100 peer-checked:opacity-100">
-      <div class="mx-3 flex max-h-[400px] flex-col sm:mx-10">
+     <div class="grid origin-top grid-rows-[0fr] scale-y-95 opacity-0 transition-[grid-template-rows,opacity,transform] duration-700 ease-in-out peer-checked:grid-rows-[1fr] peer-checked:scale-y-100 peer-checked:opacity-100">
+      <div class="min-h-0 overflow-hidden">
+      <div class="mx-3 flex flex-col pb-3 sm:mx-10">
        <span class="v-wood relative z-10 block h-5 flex-none rounded-full"><i class="v-knob absolute -left-2 -top-1 h-7 w-4 rounded-md"></i><i class="v-knob absolute -right-2 -top-1 h-7 w-4 rounded-md"></i></span>
-       <div class="v-parch v-scrollbar min-h-0 flex-1 overflow-y-auto px-6 py-6 sm:px-12">
+       <div class="v-parch px-6 py-6 sm:px-12">
         <!-- ✏️ EDIT: replace the placeholder text below -->
         <h4 class="v-h">Never Giving Up</h4>
         <p class="v-p mb-5">Placeholder: Fourth quarter, third set, the hundredth rep. The answer is the same every time. Again.</p>
@@ -515,6 +535,7 @@ h1,h2,h3,.cz,.line,.demi,.btn,.plaque,.stat b,.book,.title{font-weight:400!impor
         <p class="v-p mb-5">Placeholder: Five a.m. is not an hour, it is a decision, and he makes it every single day without applause.</p>
        </div>
        <span class="v-wood relative z-10 block h-5 flex-none rounded-full"><i class="v-knob absolute -left-2 -top-1 h-7 w-4 rounded-md"></i><i class="v-knob absolute -right-2 -top-1 h-7 w-4 rounded-md"></i></span>
+      </div>
       </div>
      </div>
     </div>
@@ -538,10 +559,11 @@ h1,h2,h3,.cz,.line,.demi,.btn,.plaque,.stat b,.book,.title{font-weight:400!impor
       </span>
       <span class="relative z-10"><svg class="v-chev h-6 w-6 flex-none transition-transform duration-500" viewBox="0 0 24 24" fill="none" stroke="#f5d77a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
      </label>
-     <div class="origin-top max-h-0 scale-y-95 overflow-hidden opacity-0 transition-all duration-700 ease-in-out peer-checked:max-h-[400px] peer-checked:scale-y-100 peer-checked:opacity-100">
-      <div class="mx-3 flex max-h-[400px] flex-col sm:mx-10">
+     <div class="grid origin-top grid-rows-[0fr] scale-y-95 opacity-0 transition-[grid-template-rows,opacity,transform] duration-700 ease-in-out peer-checked:grid-rows-[1fr] peer-checked:scale-y-100 peer-checked:opacity-100">
+      <div class="min-h-0 overflow-hidden">
+      <div class="mx-3 flex flex-col pb-3 sm:mx-10">
        <span class="v-wood relative z-10 block h-5 flex-none rounded-full"><i class="v-knob absolute -left-2 -top-1 h-7 w-4 rounded-md"></i><i class="v-knob absolute -right-2 -top-1 h-7 w-4 rounded-md"></i></span>
-       <div class="v-parch v-scrollbar min-h-0 flex-1 overflow-y-auto px-6 py-6 sm:px-12">
+       <div class="v-parch px-6 py-6 sm:px-12">
         <!-- ✏️ EDIT: replace the placeholder text below -->
         <h4 class="v-h">101 Guide on How to Cook</h4>
         <p class="v-p mb-5">Placeholder: Lesson one, heat first and panic never. Lesson two, taste as you go. Lesson three, nobody leaves the table hungry.</p>
@@ -551,6 +573,7 @@ h1,h2,h3,.cz,.line,.demi,.btn,.plaque,.stat b,.book,.title{font-weight:400!impor
         <p class="v-p mb-5">Placeholder: Drive, rise, finish. The rim has been informed, and it has accepted its fate.</p>
        </div>
        <span class="v-wood relative z-10 block h-5 flex-none rounded-full"><i class="v-knob absolute -left-2 -top-1 h-7 w-4 rounded-md"></i><i class="v-knob absolute -right-2 -top-1 h-7 w-4 rounded-md"></i></span>
+      </div>
       </div>
      </div>
     </div>
@@ -1130,6 +1153,7 @@ function claimBolt(el,i){
  $('#mh').textContent='Bolt '+R[i];
  $('#mt').textContent=MSGS[i][1];
  $('#mf').textContent='— '+MSGS[i][0];
+ {const L=MSGS[i][1].length,m=$('#modal');m.classList.remove('m-md','m-lg');if(L>420)m.classList.add('m-lg');else if(L>170)m.classList.add('m-md');}
  const p=$('.paper');p.style.animation='none';void p.offsetWidth;p.style.animation='';
  $('#modal').classList.add('open');
 }
@@ -1154,6 +1178,14 @@ function victory(){
  },1000);
  setTimeout(()=>{$('#finalOverlay').classList.add('on');flash();},3400);
 }
+
+/* no focus rings, selection boxes or drag ghosts on the campfire stages */
+['#stageCF','#stageQ'].forEach(sel=>{const st=$(sel);
+ st.addEventListener('mousedown',e=>e.preventDefault());
+ st.addEventListener('dragstart',e=>e.preventDefault());
+ st.addEventListener('selectstart',e=>e.preventDefault());
+ st.addEventListener('focusin',e=>{if(e.target.blur)e.target.blur()});
+});
 
 /* ================= rain ================= */
 (()=>{const c=$('#rain'),x=c.getContext('2d');let w,h;const z=()=>{w=c.width=innerWidth;h=c.height=innerHeight};z();addEventListener('resize',z);
